@@ -301,6 +301,57 @@ dialog::backdrop{background:rgba(0,0,0,.78)}
 .soldout-chip{display:inline-flex;align-self:flex-start;background:var(--red);color:#fff;
   border-radius:6px;padding:5px 11px;font-size:12px;font-weight:800;
   letter-spacing:.12em;text-transform:uppercase}
+
+/* escolha de tamanho + personalização */
+.size-picker,.pers{border:1.5px solid var(--line);border-radius:14px;
+  padding:13px 14px;background:rgba(201,162,39,.04)}
+.order-label{margin:0 0 10px;font-size:13px;font-weight:800;letter-spacing:.07em;
+  text-transform:uppercase;color:var(--gold-soft)}
+.order-label .note{display:block;margin-top:3px;font-size:12.5px;font-weight:600;
+  letter-spacing:0;text-transform:none;color:var(--muted)}
+.size-options{display:flex;flex-wrap:wrap;gap:8px}
+.size-btn{min-height:48px;min-width:56px;padding:10px 15px;border-radius:11px;
+  border:1.5px solid rgba(201,162,39,.55);background:var(--surface-2);
+  color:var(--ink);font-weight:800;font-size:15px}
+.size-btn:hover{border-color:var(--gold-bright)}
+.size-btn[aria-pressed="true"]{background:linear-gradient(160deg,#f0d47e,#c9a227);
+  color:#141005;border-color:transparent}
+.size-btn.out{background:transparent;color:#7d7663;border:1.5px dashed #3a372c;
+  text-decoration:line-through;text-decoration-thickness:2px;cursor:not-allowed}
+.size-hint{margin:11px 0 0;color:var(--gold-bright);font-weight:700;font-size:14px}
+.size-hint[hidden],.pers-fields[hidden],.price-breakdown[hidden]{display:none}
+@keyframes size-nudge{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px)}
+  75%{transform:translateX(4px)}}
+.size-picker.attention{border-color:var(--gold-bright);
+  box-shadow:0 0 0 3px rgba(233,199,102,.35);animation:size-nudge .3s ease 2}
+.pers.on{border-color:rgba(201,162,39,.7)}
+.pers-toggle{display:flex;align-items:center;gap:12px;cursor:pointer;min-height:48px}
+.pers-text{flex:1;min-width:0}
+.pers-text b{display:block;font-size:15.5px;line-height:1.3;color:var(--ink)}
+.pers-text span{display:block;margin-top:2px;font-size:13px;font-weight:600;color:var(--muted)}
+.switch-wrap{flex:none;position:relative;width:54px;height:31px}
+.pers-toggle input{position:absolute;inset:0;width:100%;height:100%;margin:0;
+  opacity:0;cursor:pointer;z-index:2}
+.switch{position:absolute;inset:0;border-radius:999px;
+  background:#2a2a2d;border:1.5px solid var(--line);transition:background .18s,border-color .18s}
+.switch::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;
+  border-radius:50%;background:#a79d88;transition:transform .18s,background .18s}
+.pers-toggle input:checked + .switch{background:linear-gradient(160deg,#f0d47e,#c9a227);
+  border-color:transparent}
+.pers-toggle input:checked + .switch::after{transform:translateX(23px);background:#141005}
+.pers-toggle input:focus-visible + .switch{outline:3px solid var(--gold-bright);outline-offset:2px}
+.pers-fields{display:flex;gap:10px;margin-top:13px}
+.field{display:flex;flex-direction:column;gap:6px;font-size:12.5px;font-weight:800;
+  letter-spacing:.07em;text-transform:uppercase;color:var(--gold-soft)}
+.field-name{flex:1;min-width:0}
+.field-number{flex:none;width:108px}
+.field input{height:50px;border-radius:10px;border:1.5px solid var(--line);
+  background:#101012;color:var(--ink);padding:0 13px;font-size:16px;font-weight:600;
+  width:100%}
+.field input::placeholder{color:#6f6752;font-weight:500}
+.field input:focus{border-color:var(--gold-bright);outline:none}
+.price-breakdown{margin:0;color:var(--muted);font-size:14px;font-weight:600}
+.price-breakdown strong{color:var(--gold-bright)}
 @media (max-width:679px){
   .view-toggle button{padding:4px 8px;font-size:11.5px;min-height:28px}
   .card-body{padding:11px 12px 13px}
@@ -308,7 +359,8 @@ dialog::backdrop{background:rgba(0,0,0,.78)}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  .drawer,.scrim,.wa-btn{transition:none}
+  .drawer,.scrim,.wa-btn,.switch,.switch::after{transition:none}
+  .size-picker.attention{animation:none}
 }
 </style>
 </head>
@@ -428,13 +480,13 @@ dialog::backdrop{background:rgba(0,0,0,.78)}
         </div>
         <div class="step">
           <span class="num">2</span>
-          <h3>Toque em “Pedir no WhatsApp”</h3>
-          <p>O botão da camisa abre a conversa com a loja já com o nome do modelo na mensagem.</p>
+          <h3>Escolha tamanho e personalização</h3>
+          <p>Na tela da camisa, escolha o tamanho e, se quiser, adicione nome e número por mais R$ 35,00. Tamanhos riscados estão esgotados.</p>
         </div>
         <div class="step">
           <span class="num">3</span>
-          <h3>Informe o seu tamanho</h3>
-          <p>Informe o tamanho que você usa — os tamanhos riscados no catálogo estão esgotados — e finalize o pedido com a NGSoccer10.</p>
+          <h3>Toque em “Pedir no WhatsApp”</h3>
+          <p>A conversa abre com a loja já com o modelo, o tamanho e o valor na mensagem. É só enviar e finalizar o pedido com a NGSoccer10.</p>
         </div>
       </div>
       <p class="stock-note">Disponibilidade de tamanhos sujeita ao estoque — confirme no WhatsApp.</p>
@@ -499,8 +551,28 @@ dialog::backdrop{background:rgba(0,0,0,.78)}
       <h2 id="detail-name"></h2>
       <p class="meta" id="detail-meta"></p>
       <span class="soldout-chip" id="detail-soldout-chip" style="display:none">Esgotado</span>
-      <div class="sizes" id="detail-sizes"></div>
+      <div class="sizes" id="detail-sizes" style="display:none"></div>
+      <div class="size-picker" id="size-picker">
+        <p class="order-label" id="size-label">Escolha o tamanho<span class="note" id="size-note" style="display:none">Tamanhos riscados estão esgotados.</span></p>
+        <div class="size-options" id="size-options" role="group" aria-labelledby="size-label"></div>
+        <p class="size-hint" id="size-hint" role="alert" hidden>Escolha um tamanho para pedir esta camisa.</p>
+      </div>
+      <div class="pers" id="pers-box">
+        <label class="pers-toggle" for="pers-check">
+          <span class="pers-text"><b>Personalizar com nome e número (+ R$ 35,00)</b><span>Preencha o nome e o número que vão na camisa</span></span>
+          <span class="switch-wrap"><input type="checkbox" id="pers-check"><span class="switch" aria-hidden="true"></span></span>
+        </label>
+        <div class="pers-fields" id="pers-fields" hidden>
+          <label class="field field-name">Nome
+            <input id="pers-name" type="text" maxlength="20" placeholder="Ex.: Pedro" autocomplete="off" autocapitalize="words">
+          </label>
+          <label class="field field-number">Número
+            <input id="pers-number" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" placeholder="Ex.: 10" autocomplete="off">
+          </label>
+        </div>
+      </div>
       <div class="price-row"><span class="price" id="detail-price"></span><span class="price-note" id="detail-price-note"></span></div>
+      <p class="price-breakdown" id="price-breakdown" hidden></p>
       <a class="wa-btn" id="detail-wa" href="#" target="_blank" rel="noopener">
         <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.9-4.45 9.9-9.91C21.94 6.45 17.5 2 12.04 2zm0 18.13a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.55-3.7 8.24-8.24 8.24zm4.52-6.16c-.25-.13-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.13-1.05-.39-2-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.85-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.13.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.6.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.29z"/></svg>
         Pedir no WhatsApp
@@ -1941,23 +2013,25 @@ function seasonText(p){
 }
 function isSoldOut(p){ return !!(p.avail && p.avail.disp.length === 0); }
 function sizeShort(s){ return s.split(" ")[0]; }
-function sizesHtml(p, full){
+/* tamanhos do modelo em ordem, com os esgotados marcados; modelo sem
+   disponibilidade detalhada mostra o padrão P, M, G, GG */
+function sortedSizes(p){
   if (!p.avail) {
-    return '<span class="lbl">Tamanhos:</span>' +
-      ["P","M","G","GG"].map(function(s){ return '<span class="size">' + s + '</span>'; }).join("");
+    return ["P","M","G","GG"].map(function(s){ return { s:s, out:false }; });
   }
   var order = ["P","M","G","GG","XGG","3XG","4XG"];
-  var all = p.avail.disp.concat(p.avail.esg).sort(function(a, b){
+  return p.avail.disp.concat(p.avail.esg).sort(function(a, b){
     var ia = order.indexOf(a), ib = order.indexOf(b);
     if (ia !== -1 && ib !== -1) return ia - ib;
     return parseInt(a, 10) - parseInt(b, 10);
-  });
-  var chips = all.map(function(s){
-    var out = p.avail.esg.indexOf(s) !== -1;
-    var label = full ? s.replace(" (", " · ").replace(")", "") : sizeShort(s);
-    return '<span class="size' + (out ? " out" : "") + '" title="Tamanho ' + s +
-      (out ? " — esgotado" : " — disponível") + '" aria-label="Tamanho ' + s +
-      (out ? ", esgotado" : ", disponível") + '">' + label + '</span>';
+  }).map(function(s){ return { s:s, out:p.avail.esg.indexOf(s) !== -1 }; });
+}
+function sizesHtml(p, full){
+  var chips = sortedSizes(p).map(function(o){
+    var label = full ? o.s.replace(" (", " · ").replace(")", "") : sizeShort(o.s);
+    return '<span class="size' + (o.out ? " out" : "") + '" title="Tamanho ' + o.s +
+      (o.out ? " — esgotado" : " — disponível") + '" aria-label="Tamanho ' + o.s +
+      (o.out ? ", esgotado" : ", disponível") + '">' + label + '</span>';
   }).join("");
   return '<span class="lbl">' + (isSoldOut(p) ? "Tamanhos (esgotados):" : "Tamanhos:") + '</span>' + chips;
 }
@@ -1985,6 +2059,13 @@ function waLink(p){
             (p.offer ? " (valor de oferta: " + p.price + ")" : " (" + p.price + ")") + tail;
   return WA + "?text=" + encodeURIComponent(msg);
 }
+
+/* personalização com nome e número na tela de detalhe */
+var PERS_PRICE = 35;
+function priceValue(p){
+  return parseFloat(p.price.replace("R$", "").replace(/\./g, "").replace(",", "."));
+}
+function fmtBRL(v){ return "R$ " + v.toFixed(2).replace(".", ","); }
 function norm(s){ return s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,""); }
 
 /* ---------- menu lateral (categorias da loja) ---------- */
@@ -2199,6 +2280,14 @@ document.addEventListener("keydown", function(e){
 /* detalhe */
 var dialog = document.getElementById("detail");
 var current = null;
+var detailSize = null;
+var sizePicker = document.getElementById("size-picker");
+var sizeHint = document.getElementById("size-hint");
+var persBox = document.getElementById("pers-box");
+var persCheck = document.getElementById("pers-check");
+var persFields = document.getElementById("pers-fields");
+var persName = document.getElementById("pers-name");
+var persNumber = document.getElementById("pers-number");
 function setDetailView(i){
   var img = document.getElementById("detail-img");
   img.src = current.views[i].src;
@@ -2207,18 +2296,115 @@ function setDetailView(i){
     b.setAttribute("aria-pressed", String(Number(b.dataset.dview) === i));
   });
 }
+function greeting(){
+  var h = new Date().getHours();
+  if (h >= 5 && h < 12) return "Bom dia";
+  if (h >= 12 && h < 18) return "Boa tarde";
+  return "Boa noite";
+}
+/* mensagem do pedido no formato da loja:
+   "Boa tarde! Quero a camisa do Flamengo tamanho (M)
+    nome: pedro
+    Número: 9
+    Total: R$ 170,00 (camisa R$ 135,00 + personalização R$ 35,00)" */
+function detailWaLink(p){
+  var extra = [];
+  if (p.type !== "torcedor" && p.type !== "infantil") extra.push(p.typeLabel.toLowerCase());
+  if (p.season) extra.push(seasonText(p).toLowerCase());
+  var what = (p.type === "infantil"
+    ? "o kit infantil do " + p.team + " " + p.model.replace(/^Kit Infantil\s*/i, "")
+    : "a camisa do " + p.team + " " + p.model) +
+    (extra.length ? " (" + extra.join(", ") + ")" : "");
+  if (isSoldOut(p)) {
+    return WA + "?text=" + encodeURIComponent(greeting() + "! Quero " + what +
+      ", mas vi no catálogo que está esgotada. Tem previsão de voltar?");
+  }
+  var pers = persCheck.checked;
+  var name = persName.value.trim();
+  var num = persNumber.value.trim();
+  var base = priceValue(p);
+  var size = detailSize
+    ? detailSize.replace(" (", " - ").replace(")", "").replace("ANOS", "anos")
+    : "";
+  var lines = [greeting() + "! Quero " + what +
+    (size ? " tamanho (" + size + ")" : "")];
+  if (pers && name) lines.push("nome: " + name);
+  if (pers && num) lines.push("Número: " + num);
+  if (pers && !name && !num) {
+    lines.push("Quero personalizar com nome e número (+ " + fmtBRL(PERS_PRICE) +
+      "), te passo os dados aqui.");
+  }
+  lines.push(pers
+    ? "Total: " + fmtBRL(base + PERS_PRICE) + " (camisa " + fmtBRL(base) +
+      " + personalização " + fmtBRL(PERS_PRICE) + ")"
+    : "Total: " + fmtBRL(base) + (p.offer ? " (valor de oferta)" : ""));
+  return WA + "?text=" + encodeURIComponent(lines.join("\n"));
+}
+function updateDetailOrder(){
+  if (!current) return;
+  var pers = persCheck.checked && !isSoldOut(current);
+  var base = priceValue(current);
+  document.getElementById("detail-price").textContent =
+    fmtBRL(base + (pers ? PERS_PRICE : 0));
+  var bd = document.getElementById("price-breakdown");
+  bd.hidden = !pers;
+  if (pers) {
+    bd.innerHTML = "Camisa " + fmtBRL(base) + " + personalização " +
+      fmtBRL(PERS_PRICE) + " = <strong>" + fmtBRL(base + PERS_PRICE) + "</strong>";
+  }
+  document.getElementById("detail-price-note").textContent =
+    (current.offer ? "valor de oferta · " : "") +
+    (pers ? "total com personalização" : priceNote(current));
+  document.getElementById("detail-wa").href = detailWaLink(current);
+}
 function openDetail(p){
   current = p;
+  detailSize = null;
+  persCheck.checked = false;
+  persName.value = "";
+  persNumber.value = "";
+  persFields.hidden = true;
+  persBox.classList.remove("on");
+  sizeHint.hidden = true;
+  sizePicker.classList.remove("attention");
   document.getElementById("detail-name").textContent = p.name;
   document.getElementById("detail-meta").textContent =
     p.typeLabel + (p.season ? " · " + seasonText(p) : "");
-  document.getElementById("detail-price").textContent = p.price;
-  document.getElementById("detail-price-note").textContent =
-    (p.offer ? "valor de oferta · " : "") + priceNote(p);
-  document.getElementById("detail-sizes").innerHTML = sizesHtml(p, true);
-  document.getElementById("detail-soldout").style.display = isSoldOut(p) ? "" : "none";
-  document.getElementById("detail-soldout-chip").style.display = isSoldOut(p) ? "" : "none";
-  document.getElementById("detail-wa").href = waLink(p);
+  var sold = isSoldOut(p);
+  document.getElementById("detail-soldout").style.display = sold ? "" : "none";
+  document.getElementById("detail-soldout-chip").style.display = sold ? "" : "none";
+  var staticSizes = document.getElementById("detail-sizes");
+  staticSizes.style.display = sold ? "" : "none";
+  staticSizes.innerHTML = sold ? sizesHtml(p, true) : "";
+  sizePicker.style.display = sold ? "none" : "";
+  persBox.style.display = sold ? "none" : "";
+  document.getElementById("size-note").style.display =
+    (!sold && p.avail && p.avail.esg.length) ? "" : "none";
+  var opts = document.getElementById("size-options");
+  opts.innerHTML = "";
+  if (!sold) {
+    sortedSizes(p).forEach(function(o){
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "size-btn" + (o.out ? " out" : "");
+      b.textContent = o.s.replace(" (", " · ").replace(")", "");
+      b.disabled = o.out;
+      b.setAttribute("aria-pressed", "false");
+      b.setAttribute("aria-label", "Tamanho " + o.s + (o.out ? ", esgotado" : ""));
+      if (o.out) b.title = "Tamanho " + o.s + " — esgotado";
+      b.addEventListener("click", function(){
+        detailSize = o.s;
+        opts.querySelectorAll(".size-btn").forEach(function(x){
+          x.setAttribute("aria-pressed", String(x === b));
+        });
+        sizeHint.hidden = true;
+        sizePicker.classList.remove("attention");
+        updateDetailOrder();
+      });
+      opts.appendChild(b);
+    });
+  }
+  updateDetailOrder();
   var toggle = document.getElementById("detail-toggle");
   toggle.innerHTML = "";
   toggle.style.display = p.views.length < 2 ? "none" : "";
@@ -2233,6 +2419,26 @@ function openDetail(p){
   if (typeof dialog.showModal === "function") dialog.showModal();
   else dialog.setAttribute("open", "");
 }
+persCheck.addEventListener("change", function(){
+  persFields.hidden = !persCheck.checked;
+  persBox.classList.toggle("on", persCheck.checked);
+  updateDetailOrder();
+});
+persName.addEventListener("input", updateDetailOrder);
+persNumber.addEventListener("input", function(){
+  persNumber.value = persNumber.value.replace(/\D/g, "").slice(0, 2);
+  updateDetailOrder();
+});
+document.getElementById("detail-wa").addEventListener("click", function(e){
+  if (current && !isSoldOut(current) && !detailSize) {
+    e.preventDefault();
+    sizeHint.hidden = false;
+    sizePicker.classList.remove("attention");
+    void sizePicker.offsetWidth;
+    sizePicker.classList.add("attention");
+    sizePicker.scrollIntoView({ behavior:"smooth", block:"center" });
+  }
+});
 document.getElementById("detail-close").addEventListener("click", function(){ dialog.close(); });
 dialog.addEventListener("click", function(e){ if (e.target === dialog) dialog.close(); });
 </script>

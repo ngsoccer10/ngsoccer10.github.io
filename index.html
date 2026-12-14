@@ -455,6 +455,76 @@ table.measures td:first-child{font-weight:700;color:var(--ink)}
   display:flex;gap:9px;align-items:flex-start}
 .pay-secure svg{flex:none;color:var(--gold-bright);margin-top:1px}
 
+/* ---------- aguardando pagamento (Pix dentro da loja) ---------- */
+.pix-page{padding-top:26px;max-width:1080px}
+.pix-order-ref{margin:0 0 14px;color:var(--muted);font-size:13.5px;font-weight:600}
+.pix-grid{display:grid;grid-template-columns:1fr;gap:22px;align-items:start}
+@media (min-width:940px){.pix-grid{grid-template-columns:1fr 360px;gap:40px}}
+.pix-main{min-width:0;display:flex;flex-direction:column;gap:18px}
+.pix-card{border:1px solid var(--line);border-radius:16px;background:var(--surface);
+  padding:24px 22px}
+.pix-head{display:flex;align-items:center;gap:12px;margin-bottom:20px}
+.pix-head svg{flex:none;color:var(--gold-bright)}
+.pix-head h1{margin:0;font-size:clamp(21px,4.6vw,26px);font-weight:800}
+.pix-waiting-note{display:flex;align-items:center;gap:9px;margin:0 0 20px;
+  color:var(--muted);font-size:14px;line-height:1.55}
+.pix-pulse{flex:none;width:10px;height:10px;border-radius:50%;background:var(--gold);
+  animation:pix-pulse 1.6s ease-in-out infinite}
+@keyframes pix-pulse{0%,100%{opacity:1}50%{opacity:.25}}
+.pix-body{display:grid;grid-template-columns:1fr;gap:22px}
+@media (min-width:640px){.pix-body{grid-template-columns:248px 1fr;gap:28px}}
+.pix-qr-box{text-align:center}
+.pix-qr{display:block;width:min(248px,78vw);height:auto;margin:0 auto;
+  background:#fff;border:1px solid rgba(201,162,39,.45);border-radius:14px;padding:12px}
+.pix-validity{margin:16px 0 0;color:var(--muted);font-size:14px;line-height:1.45}
+.pix-validity strong{display:block;color:var(--ink);font-size:24px;font-weight:800;
+  margin-top:2px}
+.pix-validity .pix-valid-until{display:block;margin-top:3px;font-size:13px}
+.pix-instructions{min-width:0}
+.pix-copy{width:100%;max-width:340px}
+.pix-copy.copied{background:#2e7d4f;color:#fff}
+.pix-copy-status{margin:9px 0 0;color:var(--gold-soft);font-size:13.5px;
+  font-weight:600;min-height:1.2em}
+.pix-steps{margin:14px 0 0;padding:0;list-style:none}
+.pix-steps li{padding:7px 0;color:#e6e1d3;font-size:15px;line-height:1.55;
+  border-bottom:1px solid var(--line)}
+.pix-steps li:last-child{border-bottom:0}
+.pix-steps b{color:var(--ink)}
+.pix-total-line{margin:16px 0 0;font-size:15px;color:var(--muted)}
+.pix-total-line strong{color:var(--gold-bright);font-size:20px;font-weight:800}
+.pix-info-card{border:1px solid var(--line);border-radius:16px;background:var(--surface);
+  padding:20px 22px}
+.pix-info-card h2{margin:0 0 8px;font-size:17px;font-weight:700}
+.pix-destino{display:flex;gap:13px;align-items:flex-start}
+.pix-destino svg{flex:none;color:var(--gold-bright);margin-top:2px}
+.pix-destino-text{flex:1;min-width:0;font-size:14.5px;line-height:1.6;color:#e6e1d3;
+  overflow-wrap:anywhere}
+.pix-destino-text b{color:var(--ink)}
+.pix-item{display:flex;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}
+.pix-item:last-child{border-bottom:0;padding-bottom:2px}
+.pix-item img{flex:none;width:54px;height:54px;object-fit:cover;border-radius:8px;
+  background:var(--surface-2)}
+.pix-item-info{flex:1;min-width:0}
+.pix-item-name{margin:0;font-size:14px;font-weight:600;line-height:1.4}
+.pix-item-meta{margin:2px 0 0;color:var(--muted);font-size:12.5px;line-height:1.5}
+.pix-item-price{flex:none;font-weight:700;font-size:14px;color:var(--ink);white-space:nowrap}
+.pix-summary{border:1px solid var(--line);border-radius:16px;background:var(--surface);
+  padding:20px}
+@media (min-width:940px){.pix-summary{position:sticky;top:168px}}
+.pix-summary h2{margin:0 0 6px;font-size:17px;font-weight:700}
+.pix-summary .summary-rows{margin-top:8px}
+.pix-order-info{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+.pix-order-info h3{margin:0 0 10px;font-size:14.5px;font-weight:700}
+.pix-order-info p{margin:0 0 12px;color:var(--muted);font-size:13.5px;line-height:1.6;
+  overflow-wrap:anywhere}
+.pix-order-info p:last-child{margin-bottom:0}
+.pix-order-info .lbl{display:block;color:var(--gold-soft);font-size:11.5px;
+  font-weight:700;letter-spacing:.07em;text-transform:uppercase;margin-bottom:2px}
+.pix-failed p{margin:0 0 14px;color:var(--muted);font-size:15px;line-height:1.6}
+.pix-failed .btn-primary{max-width:340px}
+.pix-back{margin-top:2px}
+@media (prefers-reduced-motion:reduce){.pix-pulse{animation:none}}
+
 /* ---------- minha conta ---------- */
 .account{padding-top:30px;max-width:760px}
 .account h1{margin:0;font-size:clamp(24px,5vw,32px);font-weight:800}
@@ -818,7 +888,7 @@ table.measures td:first-child{font-weight:700;color:var(--ink)}
         </div>
         <p class="pay-secure">
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6l7-3z"/><path d="m9 11.5 2.2 2.2L15.5 9.5"/></svg>
-          <span>Você conclui o pagamento no ambiente seguro do Mercado Pago e volta para a loja em seguida.</span>
+          <span id="pay-secure-text">O QR Code do Pix aparece aqui mesmo na loja, sem sair do site.</span>
         </p>
         <p class="form-error" id="pay-error" role="alert" hidden></p>
         <div class="checkout-actions">
@@ -839,6 +909,82 @@ table.measures td:first-child{font-weight:700;color:var(--ink)}
         <div class="summary-row total"><span>Total</span><strong id="summary-total"></strong></div>
       </div>
       <p class="summary-note" id="summary-note">Pagamento seguro pelo Mercado Pago, com Pix ou cartão de crédito.</p>
+    </aside>
+  </div>
+</main>
+
+<!-- ============ aguardando pagamento (Pix) ============ -->
+<main class="wrap pix-page" id="view-pix" hidden>
+  <p class="pix-order-ref" id="pix-order-ref" hidden></p>
+  <div class="pix-grid">
+    <div class="pix-main">
+      <section class="pix-card" aria-labelledby="pix-title">
+        <div class="pix-head">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2" transform="rotate(45 12 12)"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/></svg>
+          <h1 id="pix-title">Aguardando pagamento</h1>
+        </div>
+
+        <div id="pix-waiting">
+          <p class="pix-waiting-note"><span class="pix-pulse" aria-hidden="true"></span>
+            <span>Assim que o pagamento for confirmado, esta página avisa automaticamente. Não precisa atualizar.</span></p>
+          <div class="pix-body">
+            <div class="pix-qr-box">
+              <img class="pix-qr" id="pix-qr" alt="QR Code do Pix para pagar o pedido">
+              <p class="pix-validity" id="pix-validity"></p>
+            </div>
+            <div class="pix-instructions">
+              <button class="btn-primary pix-copy" id="pix-copy" type="button">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <span id="pix-copy-label">Copiar código Pix</span>
+              </button>
+              <p class="pix-copy-status" id="pix-copy-status" role="status" aria-live="polite"></p>
+              <ul class="pix-steps">
+                <li><b>Abra o aplicativo ou Internet Banking</b> para pagar</li>
+                <li>Na opção Pix, escolha <b>'Ler QR Code'</b></li>
+                <li><b>Leia o QR Code</b> ou, se preferir, <b>copie o código para Pix Copia e Cola.</b></li>
+                <li>Revise as informações e <b>confirme o pagamento.</b></li>
+              </ul>
+              <p class="pix-total-line">Total a pagar: <strong id="pix-total"></strong></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="pix-failed" id="pix-failed" hidden>
+          <p id="pix-failed-text"></p>
+          <button class="btn-primary" id="pix-retry" type="button">Tentar de novo</button>
+          <p class="wa-alt">Prefere pedir pelo WhatsApp?
+            <a id="pix-wa-link" href="#" target="_blank" rel="noopener">Enviar meu pedido no WhatsApp</a>
+          </p>
+        </div>
+      </section>
+
+      <section class="pix-info-card" aria-label="Destino da entrega">
+        <div class="pix-destino">
+          <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="18.5" r="1.8"/><circle cx="17.5" cy="18.5" r="1.8"/></svg>
+          <p class="pix-destino-text" id="pix-destino"></p>
+        </div>
+      </section>
+
+      <section class="pix-info-card" aria-labelledby="pix-order-title">
+        <h2 id="pix-order-title">Seu pedido</h2>
+        <div id="pix-items"></div>
+      </section>
+
+      <button class="btn-plain pix-back" id="pix-back" type="button">Voltar para a forma de pagamento</button>
+    </div>
+
+    <aside class="pix-summary" aria-label="Resumo do pedido">
+      <h2>Resumo do pedido</h2>
+      <div class="summary-rows">
+        <div class="summary-row"><span>Subtotal</span><span id="pix-subtotal"></span></div>
+        <div class="summary-row total"><span>Total</span><strong id="pix-summary-total"></strong></div>
+      </div>
+      <div class="pix-order-info">
+        <h3>Informações do pedido</h3>
+        <p><span class="lbl">E-mail</span><span id="pix-info-email"></span></p>
+        <p><span class="lbl">Endereço de entrega</span><span id="pix-info-address"></span></p>
+        <p><span class="lbl">Forma de pagamento</span>Pix</p>
+      </div>
     </aside>
   </div>
 </main>
@@ -2389,9 +2535,10 @@ function sizeText(s){
 function onlyDigits(s){ return String(s || "").replace(/\D/g, ""); }
 
 /* ---------- telas (vitrine, camisa, checkout, conta) ---------- */
-var VIEWS = ["home", "product", "checkout", "account"];
+var VIEWS = ["home", "product", "checkout", "pix", "account"];
 var currentView = "home";
 function showView(name, keepScroll){
+  if (name !== "pix") stopPixTimers();
   currentView = name;
   VIEWS.forEach(function(v){
     document.getElementById("view-" + v).hidden = v !== name;
@@ -3314,9 +3461,10 @@ document.getElementById("account-shop").addEventListener("click", function(){
 });
 
 /* ---------- pagamento (Pix/cartão) pelo Mercado Pago ----------
-   O servidorzinho cria a preferência e devolve o link do checkout
-   (init_point). A forma escolhida na etapa Pagamento vai junto no
-   pedido (payment_method) para o servidor abrir já no Pix/cartão. */
+   Pix: o servidorzinho gera o QR Code (/pix) e a página "Aguardando
+   pagamento" aparece dentro da loja, consultando /status.
+   Cartão: o servidorzinho cria a preferência e devolve o link do
+   checkout (init_point) para redirecionar ao Mercado Pago. */
 var PAY_URL = "https://ngsoccer-pagamento.ngsoccer-camisasdetime.workers.dev/";
 function cartPayItems(){
   var items = [];
@@ -3366,6 +3514,242 @@ function loadPendingOrder(){
 function clearPendingOrder(){
   try { localStorage.removeItem(ORDER_KEY); } catch (e) {}
 }
+/* texto de segurança conforme a forma escolhida */
+document.querySelectorAll('input[name="pay-method"]').forEach(function(r){
+  r.addEventListener("change", function(){
+    document.getElementById("pay-secure-text").textContent =
+      r.value === "pix"
+        ? "O QR Code do Pix aparece aqui mesmo na loja, sem sair do site."
+        : "Você conclui o pagamento no ambiente seguro do Mercado Pago e volta para a loja em seguida.";
+  });
+});
+
+/* ---------- Pix dentro da loja (página "Aguardando pagamento") ----------
+   POST /pix devolve payment_id, qr_code, qr_code_base64, expires_at e
+   reference; o status é consultado em /status a cada 5 segundos. */
+var pixPollTimer = null;
+var pixClockTimer = null;
+var pixOrder = null;
+function stopPixTimers(){
+  if (pixPollTimer) { clearInterval(pixPollTimer); pixPollTimer = null; }
+  if (pixClockTimer) { clearInterval(pixClockTimer); pixClockTimer = null; }
+}
+function pixValidityHtml(expiresAt){
+  if (!expiresAt) {
+    return "Este código tem validade limitada" +
+      "<strong>Pague o quanto antes</strong>";
+  }
+  var ms = expiresAt.getTime() - Date.now();
+  if (ms <= 0) return "Este código expirou<strong>Expirado</strong>";
+  var minutes = Math.ceil(ms / 60000);
+  var value;
+  if (minutes >= 90) value = Math.round(minutes / 60) + " horas";
+  else if (minutes >= 55) value = "1 hora";
+  else if (minutes > 1) value = minutes + " minutos";
+  else value = Math.max(1, Math.ceil(ms / 1000)) + " segundos";
+  var pad = function(n){ return (n < 10 ? "0" : "") + n; };
+  return "Este código expirará em<strong>" + value + "</strong>" +
+    '<span class="pix-valid-until">Válido até ' +
+    pad(expiresAt.getDate()) + "/" + pad(expiresAt.getMonth() + 1) +
+    " às " + pad(expiresAt.getHours()) + ":" + pad(expiresAt.getMinutes()) +
+    "</span>";
+}
+function showPixFailed(title, text){
+  stopPixTimers();
+  document.getElementById("pix-title").textContent = title;
+  document.getElementById("pix-waiting").hidden = true;
+  document.getElementById("pix-failed-text").textContent = text;
+  document.getElementById("pix-wa-link").href = cart.length ? cartWaLink() : "#";
+  document.getElementById("pix-failed").hidden = false;
+  window.scrollTo(0, 0);
+}
+function pixApproved(){
+  stopPixTimers();
+  var order = pixOrder;
+  cart = [];
+  renderCart();
+  showView("home");
+  showReturn("aprovado", order);
+}
+function pollPixStatus(){
+  if (!pixOrder || !pixOrder.paymentId) return;
+  fetch(PAY_URL + "status?id=" + encodeURIComponent(pixOrder.paymentId))
+    .then(function(res){
+      return res.json().catch(function(){ return {}; });
+    })
+    .then(function(data){
+      if (!pixOrder) return;
+      if (data.status === "approved") pixApproved();
+      else if (data.status === "rejected" || data.status === "cancelled") {
+        showPixFailed("Pagamento não aprovado",
+          "O pagamento via Pix não foi aprovado. Seu carrinho continua " +
+          "guardado — você pode tentar de novo ou finalizar o pedido " +
+          "pelo WhatsApp.");
+      }
+    })
+    .catch(function(){ /* falha de rede: continua consultando */ });
+}
+function renderPixPage(data){
+  var c = pixOrder.customer;
+  var total = pixOrder.total;
+  document.getElementById("pix-title").textContent = "Aguardando pagamento";
+  document.getElementById("pix-waiting").hidden = false;
+  document.getElementById("pix-failed").hidden = true;
+  var ref = document.getElementById("pix-order-ref");
+  ref.textContent = pixOrder.reference ? "Pedido: " + pixOrder.reference : "";
+  ref.hidden = !pixOrder.reference;
+  var qr = String(data.qr_code_base64 || "");
+  document.getElementById("pix-qr").src =
+    qr.indexOf("data:") === 0 ? qr : "data:image/png;base64," + qr;
+  document.getElementById("pix-total").textContent = fmtBRL(total);
+  document.getElementById("pix-subtotal").textContent = fmtBRL(total);
+  document.getElementById("pix-summary-total").textContent = fmtBRL(total);
+  document.getElementById("pix-destino").innerHTML =
+    "<b>Destino:</b> " +
+    escHtml(c.street + (c.complement ? " - " + c.complement : "")) + "<br>" +
+    escHtml(c.district) + " — CEP " + escHtml(c.cep) + "<br>" +
+    escHtml(c.city) + " - " + escHtml(c.state);
+  document.getElementById("pix-items").innerHTML =
+    pixOrder.displayItems.map(function(i){
+      return '<div class="pix-item">' +
+        '<img src="' + i.img + '" alt="">' +
+        '<div class="pix-item-info">' +
+          '<p class="pix-item-name">' + escHtml(i.name) +
+            (i.qty > 1 ? " × " + i.qty : "") + "</p>" +
+          (i.meta.length
+            ? '<p class="pix-item-meta">' + i.meta.join("<br>") + "</p>" : "") +
+        "</div>" +
+        '<span class="pix-item-price">' + fmtBRL(i.unit * i.qty) + "</span>" +
+      "</div>";
+    }).join("");
+  document.getElementById("pix-info-email").textContent = c.email;
+  document.getElementById("pix-info-address").innerHTML =
+    escHtml(c.name) + "<br>" +
+    escHtml(c.street + (c.complement ? ", " + c.complement : "")) + "<br>" +
+    escHtml(c.district) + " — CEP " + escHtml(c.cep) + "<br>" +
+    escHtml(c.city) + " - " + escHtml(c.state) +
+    (c.phone ? "<br>" + escHtml(c.phone) : "");
+  var copyBtn = document.getElementById("pix-copy");
+  copyBtn.classList.remove("copied");
+  document.getElementById("pix-copy-label").textContent = "Copiar código Pix";
+  document.getElementById("pix-copy-status").textContent = "";
+  var expiresAt = data.expires_at ? new Date(data.expires_at) : null;
+  if (expiresAt && isNaN(expiresAt.getTime())) expiresAt = null;
+  var validity = document.getElementById("pix-validity");
+  validity.innerHTML = pixValidityHtml(expiresAt);
+  stopPixTimers();
+  if (expiresAt) {
+    pixClockTimer = setInterval(function(){
+      validity.innerHTML = pixValidityHtml(expiresAt);
+      if (expiresAt.getTime() - Date.now() <= 0) {
+        showPixFailed("Código Pix expirado",
+          "O prazo deste código Pix acabou e o pagamento não foi " +
+          "confirmado. Seu carrinho continua guardado — gere um novo " +
+          "código tentando de novo ou finalize pelo WhatsApp.");
+      }
+    }, 1000);
+  }
+  pixPollTimer = setInterval(pollPixStatus, 5000);
+  showView("pix");
+}
+function createPixOrder(btn, errorBox){
+  btn.disabled = true;
+  btn.textContent = "Gerando código Pix…";
+  var controller = window.AbortController ? new AbortController() : null;
+  var timer = controller
+    ? setTimeout(function(){ controller.abort(); }, 20000) : null;
+  fetch(PAY_URL + "pix", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      items: cartPayItems(),
+      customer: customerData()
+    }),
+    signal: controller ? controller.signal : undefined
+  }).then(function(res){
+    return res.json().catch(function(){ return {}; }).then(function(data){
+      if (!res.ok || !data.qr_code || !data.qr_code_base64 ||
+          !data.payment_id) {
+        throw new Error("pix não gerado");
+      }
+      if (timer) clearTimeout(timer);
+      savePendingOrder(data.reference, "pix");
+      pixOrder = {
+        paymentId: data.payment_id,
+        qrCode: data.qr_code,
+        reference: data.reference || "",
+        paymentMethod: "pix",
+        total: Number(data.total) > 0 ? Number(data.total) : cartTotalValue(),
+        items: cartPayItems(),
+        customer: customerData(),
+        displayItems: cart.map(function(i){
+          return {
+            name: i.product.name +
+              (i.product.type === "jogador" ? " — Versão jogador" : ""),
+            img: i.product.views[0].src,
+            meta: itemMeta(i),
+            qty: i.qty,
+            unit: i.unit
+          };
+        })
+      };
+      btn.disabled = false;
+      btn.textContent = "Fazer pedido";
+      renderPixPage(data);
+    });
+  }).catch(function(){
+    if (timer) clearTimeout(timer);
+    btn.disabled = false;
+    btn.textContent = "Fazer pedido";
+    errorBox.textContent = "Não foi possível gerar o Pix agora. " +
+      "Tente de novo ou envie o pedido pelo WhatsApp aqui embaixo.";
+    errorBox.hidden = false;
+  });
+}
+document.getElementById("pix-copy").addEventListener("click", function(){
+  if (!pixOrder || !pixOrder.qrCode) return;
+  var btn = this;
+  var label = document.getElementById("pix-copy-label");
+  var status = document.getElementById("pix-copy-status");
+  function copied(){
+    btn.classList.add("copied");
+    label.textContent = "Código copiado!";
+    status.textContent = "Código Pix copiado — cole no aplicativo do seu banco.";
+    setTimeout(function(){
+      btn.classList.remove("copied");
+      label.textContent = "Copiar código Pix";
+      status.textContent = "";
+    }, 3000);
+  }
+  function fallback(){
+    var ta = document.createElement("textarea");
+    ta.value = pixOrder.qrCode;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      if (document.execCommand("copy")) copied();
+      else status.textContent = "Não deu para copiar automaticamente — leia o QR Code com o aplicativo do banco.";
+    } catch (e) {
+      status.textContent = "Não deu para copiar automaticamente — leia o QR Code com o aplicativo do banco.";
+    }
+    document.body.removeChild(ta);
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(pixOrder.qrCode).then(copied, fallback);
+  } else fallback();
+});
+document.getElementById("pix-retry").addEventListener("click", function(){
+  stopPixTimers();
+  goCheckout("pagamento");
+});
+document.getElementById("pix-back").addEventListener("click", function(){
+  stopPixTimers();
+  goCheckout("pagamento");
+});
+
 document.getElementById("place-order").addEventListener("click", function(){
   if (!cart.length) { goCheckout("carrinho"); return; }
   if (!validateForm("cust", document.getElementById("delivery-error"))) {
@@ -3378,6 +3762,7 @@ document.getElementById("place-order").addEventListener("click", function(){
   var btn = this;
   var errorBox = document.getElementById("pay-error");
   errorBox.hidden = true;
+  if (method === "pix") { createPixOrder(btn, errorBox); return; }
   btn.disabled = true;
   btn.textContent = "Abrindo pagamento…";
   var controller = window.AbortController ? new AbortController() : null;
@@ -3400,7 +3785,7 @@ document.getElementById("place-order").addEventListener("click", function(){
       }
       if (timer) clearTimeout(timer);
       savePendingOrder(data.reference, method);
-      window.location.href = data.init_point;
+      window.location.assign(data.init_point);
     });
   }).catch(function(){
     if (timer) clearTimeout(timer);

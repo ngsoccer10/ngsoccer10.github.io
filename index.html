@@ -325,7 +325,25 @@ dialog::backdrop{background:rgba(0,0,0,.75)}
   border-bottom:1px solid var(--line)}
 .cart-head h2{margin:0;font-size:19px;font-weight:700}
 .cart-head .cart-head-count{color:var(--muted);font-size:14px}
-.cart-items{overflow-y:auto;flex:1;padding:6px 20px}
+.cart-scroll{overflow-y:auto;flex:1}
+.cart-items{padding:6px 20px}
+.cart-form{padding:16px 20px 20px;border-top:1px solid var(--line)}
+.cart-form[hidden]{display:none}
+.cart-form h3{margin:0 0 13px;font-size:15px;font-weight:700}
+.cart-form-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:11px 10px}
+.cust-field{display:flex;flex-direction:column;gap:5px;font-size:13px;
+  color:var(--muted);font-weight:600}
+.cust-field.f-wide{grid-column:span 6}
+.cust-field.f-cep{grid-column:span 4}
+.cust-field.f-uf{grid-column:span 2}
+.cust-field.f-half{grid-column:span 3}
+.cust-field .opt{font-weight:500}
+.cust-field input{background:var(--surface);border:1px solid var(--line);
+  color:var(--ink);border-radius:10px;padding:11px 12px;min-height:46px;
+  font-size:15px;width:100%}
+.cust-field input::placeholder{color:#6f6a5e}
+.cust-field input:focus{border-color:var(--gold);outline:none}
+.cust-field input.invalid{border-color:#e0655a;background:rgba(198,47,36,.08)}
 .cart-empty{color:var(--muted);font-size:15px;line-height:1.55;padding:28px 0;text-align:center}
 .cart-item{display:flex;gap:13px;padding:16px 0;border-bottom:1px solid var(--line)}
 .cart-item img{flex:none;width:66px;height:66px;object-fit:cover;border-radius:9px;background:var(--surface-2)}
@@ -351,6 +369,47 @@ dialog::backdrop{background:rgba(0,0,0,.75)}
   background:var(--gold);color:#141005;font-weight:700;font-size:15px;
   border-radius:999px;padding:14px 16px;min-height:52px;text-align:center}
 .cart-checkout:hover{background:var(--gold-bright)}
+.cart-pay{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;
+  border:0;background:var(--gold);color:#141005;font-weight:700;font-size:15px;
+  border-radius:999px;padding:14px 16px;min-height:52px;text-align:center}
+.cart-pay:hover{background:var(--gold-bright)}
+.cart-pay:disabled{opacity:.65;cursor:wait}
+.cart-pay-note{margin:9px 0 0;color:var(--muted);font-size:13px;text-align:center}
+.cart-pay-error{margin:12px 0 0;color:#f0938a;font-size:14px;line-height:1.5;text-align:center}
+.cart-checkout-secondary{margin-top:12px;background:transparent;
+  border:1px solid var(--gold);color:var(--gold-bright)}
+.cart-checkout-secondary:hover{background:rgba(201,162,39,.1)}
+/* retorno do pagamento (?pagamento=aprovado/recusado/pendente) */
+.return-overlay{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.72);
+  display:flex;align-items:center;justify-content:center;padding:18px}
+.return-overlay[hidden]{display:none}
+.return-card{background:#101011;border:1px solid var(--line);border-radius:18px;
+  max-width:430px;width:100%;max-height:calc(100dvh - 36px);overflow-y:auto;
+  padding:26px 22px calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  text-align:center}
+.return-icon{width:58px;height:58px;margin:0 auto 14px;border-radius:999px;
+  display:flex;align-items:center;justify-content:center;
+  background:rgba(201,162,39,.14);color:var(--gold-bright)}
+.return-card h2{margin:0 0 10px;font-size:22px;font-weight:700}
+.return-body{color:var(--muted);font-size:15px;line-height:1.55;text-align:left}
+.return-body p{margin:0 0 14px;text-align:center}
+.return-summary{border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);padding:10px 0;margin-bottom:12px}
+.return-item{display:flex;justify-content:space-between;gap:14px;
+  padding:4px 0;color:var(--ink);font-size:14px;line-height:1.4}
+.return-item span:last-child{white-space:nowrap;color:var(--gold-bright);font-weight:600}
+.return-total{display:flex;justify-content:space-between;gap:14px;
+  font-weight:700;color:var(--ink);padding-top:9px;font-size:15px}
+.return-customer{font-size:14px;line-height:1.65}
+.return-actions{display:flex;flex-direction:column;gap:10px;margin-top:18px}
+.return-primary{display:flex;align-items:center;justify-content:center;gap:8px;
+  width:100%;border:0;background:var(--gold);color:#141005;font-weight:700;
+  font-size:15px;border-radius:999px;padding:14px 16px;min-height:52px;
+  text-align:center;text-decoration:none}
+.return-primary:hover{background:var(--gold-bright)}
+.return-secondary{display:block;width:100%;border:0;background:transparent;
+  color:var(--muted);font-weight:600;font-size:14.5px;padding:11px;min-height:46px}
+.return-secondary:hover{color:var(--ink)}
 .cart-continue{display:block;width:100%;margin-top:10px;border:0;background:transparent;
   color:var(--muted);font-weight:600;font-size:14.5px;padding:11px;min-height:46px}
 .cart-continue:hover{color:var(--ink)}
@@ -546,13 +605,59 @@ dialog::backdrop{background:rgba(0,0,0,.75)}
     <span class="cart-head-count" id="cart-head-count"></span>
     <button class="drawer-close" id="cart-close" type="button" aria-label="Fechar carrinho">✕</button>
   </div>
-  <div class="cart-items" id="cart-items"></div>
+  <div class="cart-scroll">
+    <div class="cart-items" id="cart-items"></div>
+    <form class="cart-form" id="cart-form" hidden novalidate>
+      <h3>Dados para entrega</h3>
+      <div class="cart-form-grid">
+        <label class="cust-field f-wide">Nome completo
+          <input id="cust-name" type="text" autocomplete="name" placeholder="Seu nome">
+        </label>
+        <label class="cust-field f-wide">WhatsApp
+          <input id="cust-phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(84) 90000-0000">
+        </label>
+        <label class="cust-field f-wide">E-mail
+          <input id="cust-email" type="email" inputmode="email" autocomplete="email" placeholder="voce@email.com">
+        </label>
+        <label class="cust-field f-cep">CEP
+          <input id="cust-cep" type="text" inputmode="numeric" autocomplete="postal-code" placeholder="59000-000" maxlength="9">
+        </label>
+        <label class="cust-field f-uf">UF
+          <input id="cust-state" type="text" autocomplete="address-level1" placeholder="RN" maxlength="2" autocapitalize="characters">
+        </label>
+        <label class="cust-field f-wide">Rua e número
+          <input id="cust-street" type="text" autocomplete="street-address" placeholder="Rua, número">
+        </label>
+        <label class="cust-field f-half">Bairro
+          <input id="cust-district" type="text" placeholder="Seu bairro">
+        </label>
+        <label class="cust-field f-half">Cidade
+          <input id="cust-city" type="text" autocomplete="address-level2" placeholder="Sua cidade">
+        </label>
+        <label class="cust-field f-wide">Complemento (opcional)
+          <input id="cust-complement" type="text" placeholder="Apto, bloco, ponto de referência...">
+        </label>
+      </div>
+    </form>
+  </div>
   <div class="cart-foot" id="cart-foot" hidden>
     <div class="cart-total"><span>Total</span><strong id="cart-total"></strong></div>
-    <a class="cart-checkout" id="cart-checkout" href="#" target="_blank" rel="noopener">Finalizar pedido no WhatsApp</a>
+    <button class="cart-pay" id="cart-pay" type="button">Pagar com Pix ou cartão</button>
+    <p class="cart-pay-note">Pagamento seguro pelo Mercado Pago</p>
+    <p class="cart-pay-error" id="cart-pay-error" role="alert" hidden></p>
+    <a class="cart-checkout cart-checkout-secondary" id="cart-checkout" href="#" target="_blank" rel="noopener">Finalizar pedido no WhatsApp</a>
     <button class="cart-continue" id="cart-continue" type="button">Continuar comprando</button>
   </div>
 </aside>
+
+<div class="return-overlay" id="return-overlay" hidden>
+  <div class="return-card" role="dialog" aria-modal="true" aria-labelledby="return-title">
+    <div class="return-icon" id="return-icon" aria-hidden="true"></div>
+    <h2 id="return-title"></h2>
+    <div class="return-body" id="return-body"></div>
+    <div class="return-actions" id="return-actions"></div>
+  </div>
+</div>
 
 <script>
 var WA = "https://wa.me/5584986577908";
@@ -2468,12 +2573,98 @@ function cartTotalValue(){
   return cart.reduce(function(s, i){ return s + i.unit * i.qty; }, 0);
 }
 function escHtml(s){
-  return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
-          .replace(/"/g, "&quot;");
+  return String(s == null ? "" : s)
+    .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
 }
 function sizeText(s){
   return s ? s.replace(" (", " - ").replace(")", "").replace("ANOS", "anos") : "";
 }
+/* dados do cliente e endereço de entrega (formulário do carrinho) */
+function onlyDigits(s){ return String(s || "").replace(/\D/g, ""); }
+var CUSTOMER_FIELDS = [
+  { id:"cust-name", key:"name",
+    test:function(v){ return v.length >= 2; } },
+  { id:"cust-phone", key:"phone",
+    test:function(v){ var d = onlyDigits(v); return d.length >= 10 && d.length <= 11; } },
+  { id:"cust-email", key:"email",
+    test:function(v){ return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); } },
+  { id:"cust-cep", key:"cep",
+    test:function(v){ return onlyDigits(v).length === 8; } },
+  { id:"cust-street", key:"street",
+    test:function(v){ return v.length >= 3; } },
+  { id:"cust-district", key:"district",
+    test:function(v){ return v.length >= 2; } },
+  { id:"cust-city", key:"city",
+    test:function(v){ return v.length >= 2; } },
+  { id:"cust-state", key:"state",
+    test:function(v){ return /^[A-Za-z]{2}$/.test(v); } },
+  { id:"cust-complement", key:"complement", optional:true,
+    test:function(){ return true; } }
+];
+function customerData(){
+  var data = {};
+  CUSTOMER_FIELDS.forEach(function(f){
+    var v = document.getElementById(f.id).value.trim();
+    data[f.key] = f.key === "state" ? v.toUpperCase() : v;
+  });
+  return data;
+}
+function fillCustomer(c){
+  CUSTOMER_FIELDS.forEach(function(f){
+    if (c && c[f.key]) document.getElementById(f.id).value = c[f.key];
+  });
+}
+function customerLines(c){
+  var lines = ["Nome: " + c.name, "WhatsApp: " + c.phone];
+  if (c.email) lines.push("E-mail: " + c.email);
+  lines.push(
+    "Endereço: " + c.street + (c.complement ? ", " + c.complement : ""),
+    "Bairro: " + c.district,
+    "Cidade: " + c.city + " - " + c.state,
+    "CEP: " + c.cep);
+  return lines;
+}
+function validateCustomer(){
+  var first = null;
+  CUSTOMER_FIELDS.forEach(function(f){
+    var el = document.getElementById(f.id);
+    var ok = f.optional || f.test(el.value.trim());
+    el.classList.toggle("invalid", !ok);
+    el.setAttribute("aria-invalid", ok ? "false" : "true");
+    if (!ok && !first) first = el;
+  });
+  if (!first) return true;
+  var errorBox = document.getElementById("cart-pay-error");
+  errorBox.textContent = "Preencha os campos destacados para continuar.";
+  errorBox.hidden = false;
+  first.scrollIntoView({ behavior:"smooth", block:"center" });
+  first.focus({ preventScroll:true });
+  return false;
+}
+CUSTOMER_FIELDS.forEach(function(f){
+  var el = document.getElementById(f.id);
+  el.addEventListener("input", function(){
+    el.classList.remove("invalid");
+    el.removeAttribute("aria-invalid");
+    if (!document.querySelector(".cust-field input.invalid")) {
+      document.getElementById("cart-pay-error").hidden = true;
+    }
+    if (f.key === "phone") {
+      var d = onlyDigits(el.value).slice(0, 11);
+      el.value = d.length > 6
+        ? "(" + d.slice(0, 2) + ") " + d.slice(2, d.length > 10 ? 7 : 6) +
+          "-" + d.slice(d.length > 10 ? 7 : 6)
+        : d.length > 2 ? "(" + d.slice(0, 2) + ") " + d.slice(2)
+        : d;
+    } else if (f.key === "cep") {
+      var c = onlyDigits(el.value).slice(0, 8);
+      el.value = c.length > 5 ? c.slice(0, 5) + "-" + c.slice(5) : c;
+    } else if (f.key === "state") {
+      el.value = el.value.replace(/[^A-Za-z]/g, "").toUpperCase().slice(0, 2);
+    }
+  });
+});
 function cartWaLink(){
   var lines = ["Olá! Gostaria de realizar o seguinte pedido:", ""];
   cart.forEach(function(i, idx){
@@ -2492,9 +2683,100 @@ function cartWaLink(){
     lines.push("   Valor: " + fmtBRL(i.unit * i.qty) +
       (i.qty > 1 ? " (" + i.qty + " × " + fmtBRL(i.unit) + ")" : ""), "");
   });
-  lines.push("Total: " + fmtBRL(cartTotalValue()), "", "Agradeço desde já!");
+  lines.push("Total: " + fmtBRL(cartTotalValue()));
+  var cust = customerData();
+  if (cust.name) {
+    lines.push("", "Dados para entrega:");
+    customerLines(cust).forEach(function(l){ lines.push(l); });
+  }
+  lines.push("", "Agradeço desde já!");
   return WA + "?text=" + encodeURIComponent(lines.join("\n"));
 }
+/* pagamento automático (Pix/cartão) pelo Mercado Pago: o servidorzinho
+   cria a preferência e devolve o link do checkout (init_point) */
+var PAY_URL = "https://ngsoccer-pagamento.ngsoccer-camisasdetime.workers.dev/";
+function cartPayItems(){
+  var items = [];
+  cart.forEach(function(i){
+    var p = i.product;
+    var produto = p.name +
+      (p.type !== "torcedor" && p.type !== "infantil" &&
+       p.name.toLowerCase().indexOf(p.typeLabel.toLowerCase()) < 0
+        ? " (" + p.typeLabel.toLowerCase() + ")" : "") +
+      (p.season ? " – " + seasonText(p) : "") +
+      (i.size ? " - Tamanho " + sizeText(i.size) : "");
+    items.push({ title: produto, quantity: i.qty, unit_price: priceValue(p) });
+    if (i.pers) {
+      var persLabel = [i.persName, i.persNumber ? "nº " + i.persNumber : ""]
+        .filter(Boolean).join(" ");
+      items.push({
+        title: "Personalização" + (persLabel ? " (" + persLabel + ")" : "") +
+          " - " + p.name,
+        quantity: i.qty,
+        unit_price: PERS_PRICE
+      });
+    }
+  });
+  return items;
+}
+/* pedido guardado no navegador antes de ir ao Mercado Pago, para montar
+   a confirmação (e restaurar o carrinho) quando o cliente voltar */
+var ORDER_KEY = "ngsoccer-pedido-pendente";
+function savePendingOrder(reference){
+  try {
+    localStorage.setItem(ORDER_KEY, JSON.stringify({
+      reference: reference || "",
+      total: cartTotalValue(),
+      items: cartPayItems(),
+      cart: cart,
+      customer: customerData()
+    }));
+  } catch (e) { /* sem armazenamento, a confirmação fica genérica */ }
+}
+function loadPendingOrder(){
+  try {
+    var raw = localStorage.getItem(ORDER_KEY);
+    return raw ? JSON.parse(raw) : null;
+  } catch (e) { return null; }
+}
+function clearPendingOrder(){
+  try { localStorage.removeItem(ORDER_KEY); } catch (e) {}
+}
+document.getElementById("cart-pay").addEventListener("click", function(){
+  if (!cart.length) return;
+  if (!validateCustomer()) return;
+  var btn = this;
+  var errorBox = document.getElementById("cart-pay-error");
+  errorBox.hidden = true;
+  btn.disabled = true;
+  btn.textContent = "Abrindo pagamento…";
+  var controller = window.AbortController ? new AbortController() : null;
+  var timer = controller
+    ? setTimeout(function(){ controller.abort(); }, 20000) : null;
+  fetch(PAY_URL, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ items: cartPayItems(), customer: customerData() }),
+    signal: controller ? controller.signal : undefined
+  }).then(function(res){
+    return res.json().catch(function(){ return {}; }).then(function(data){
+      if (!res.ok || !data.init_point ||
+          String(data.init_point).indexOf("https://") !== 0) {
+        throw new Error("pagamento não aberto");
+      }
+      if (timer) clearTimeout(timer);
+      savePendingOrder(data.reference);
+      window.location.href = data.init_point;
+    });
+  }).catch(function(){
+    if (timer) clearTimeout(timer);
+    btn.disabled = false;
+    btn.textContent = "Pagar com Pix ou cartão";
+    errorBox.textContent = "Não foi possível abrir o pagamento agora. " +
+      "Tente de novo ou finalize o pedido pelo WhatsApp aqui embaixo.";
+    errorBox.hidden = false;
+  });
+});
 function renderCart(){
   var n = cartQty();
   var badge = document.getElementById("cart-count");
@@ -2537,6 +2819,8 @@ function renderCart(){
       '</div>';
     }).join("");
   }
+  document.getElementById("cart-pay-error").hidden = true;
+  document.getElementById("cart-form").hidden = !cart.length;
   document.getElementById("cart-foot").hidden = !cart.length;
   document.getElementById("cart-total").textContent = fmtBRL(cartTotalValue());
   document.getElementById("cart-checkout").href = cart.length ? cartWaLink() : "#";
@@ -2559,6 +2843,13 @@ function closeCart(){
   cartDrawer.inert = true;
   document.getElementById("cart-open").focus();
 }
+document.getElementById("cart-checkout").addEventListener("click", function(e){
+  if (!cart.length || !validateCustomer()) {
+    e.preventDefault();
+    return;
+  }
+  this.href = cartWaLink();
+});
 document.getElementById("cart-open").addEventListener("click", openCart);
 document.getElementById("cart-close").addEventListener("click", closeCart);
 document.getElementById("cart-continue").addEventListener("click", closeCart);
@@ -2606,7 +2897,147 @@ document.getElementById("add-cart").addEventListener("click", function(){
   dialog.close();
   openCart();
 });
+
+/* ---------- retorno do Mercado Pago (?pagamento=...) ---------- */
+function cleanReturnUrl(){
+  try {
+    history.replaceState(null, "",
+      window.location.pathname + window.location.hash);
+  } catch (e) {}
+}
+function approvedWaLink(order){
+  var lines = ["Olá! Acabei de pagar meu pedido pelo site " +
+    "(Pix/cartão no Mercado Pago).", ""];
+  if (order && order.reference) lines.push("Pedido: " + order.reference, "");
+  if (order && order.items && order.items.length) {
+    order.items.forEach(function(i){
+      lines.push("- " + (i.quantity > 1 ? i.quantity + " × " : "") + i.title +
+        " — " + fmtBRL(i.quantity * i.unit_price));
+    });
+    lines.push("", "Total pago: " + fmtBRL(order.total));
+  }
+  if (order && order.customer) {
+    lines.push("", "Dados para entrega:");
+    customerLines(order.customer).forEach(function(l){ lines.push(l); });
+  }
+  lines.push("", "Agradeço desde já!");
+  return WA + "?text=" + encodeURIComponent(lines.join("\n"));
+}
+function showReturn(status, order){
+  var overlay = document.getElementById("return-overlay");
+  var icon = document.getElementById("return-icon");
+  var title = document.getElementById("return-title");
+  var body = document.getElementById("return-body");
+  var actions = document.getElementById("return-actions");
+  var check = '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" ' +
+    'stroke="currentColor" stroke-width="2.4" stroke-linecap="round" ' +
+    'stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>';
+  var cross = '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" ' +
+    'stroke="currentColor" stroke-width="2.4" stroke-linecap="round">' +
+    '<path d="M6 6l12 12M18 6L6 18"/></svg>';
+  var clock = '<svg width="29" height="29" viewBox="0 0 24 24" fill="none" ' +
+    'stroke="currentColor" stroke-width="2.2" stroke-linecap="round" ' +
+    'stroke-linejoin="round"><circle cx="12" cy="12" r="9"/>' +
+    '<path d="M12 7v5l3.5 2"/></svg>';
+  function close(clearOrder){
+    overlay.hidden = true;
+    document.body.classList.remove("menu-open");
+    if (clearOrder) clearPendingOrder();
+    cleanReturnUrl();
+  }
+  if (status === "aprovado") {
+    icon.innerHTML = check;
+    title.textContent = "Pagamento aprovado!";
+    var html = "<p>Obrigado pela compra! Para a loja separar e enviar " +
+      "seu pedido, toque no botão abaixo e envie os dados pelo WhatsApp.</p>";
+    if (order && order.items && order.items.length) {
+      html += '<div class="return-summary">' + order.items.map(function(i){
+        return '<div class="return-item"><span>' +
+          (i.quantity > 1 ? i.quantity + " × " : "") + escHtml(i.title) +
+          "</span><span>" + fmtBRL(i.quantity * i.unit_price) +
+          "</span></div>";
+      }).join("") +
+        '<div class="return-total"><span>Total pago</span><span>' +
+        fmtBRL(order.total) + "</span></div></div>";
+    }
+    if (order && order.customer) {
+      html += '<div class="return-customer">' +
+        customerLines(order.customer).map(escHtml).join("<br>") + "</div>";
+    }
+    body.innerHTML = html;
+    actions.innerHTML =
+      '<a class="return-primary" id="return-wa" href="' +
+        approvedWaLink(order) + '" target="_blank" rel="noopener">' +
+        "Enviar pedido no WhatsApp</a>" +
+      '<button class="return-secondary" id="return-close" type="button">Fechar</button>';
+    document.getElementById("return-wa").addEventListener("click", function(){
+      clearPendingOrder();
+      cleanReturnUrl();
+    });
+    document.getElementById("return-close").addEventListener("click", function(){
+      close(true);
+    });
+  } else if (status === "recusado") {
+    icon.innerHTML = cross;
+    title.textContent = "Pagamento recusado";
+    body.innerHTML = "<p>O pagamento não foi aprovado. Seu carrinho " +
+      "continua guardado — você pode tentar pagar de novo ou finalizar " +
+      "o pedido pelo WhatsApp.</p>";
+    actions.innerHTML =
+      '<button class="return-primary" id="return-cart" type="button">' +
+        "Voltar ao carrinho</button>" +
+      '<button class="return-secondary" id="return-close" type="button">Fechar</button>';
+    document.getElementById("return-cart").addEventListener("click", function(){
+      close(false);
+      openCart();
+    });
+    document.getElementById("return-close").addEventListener("click", function(){
+      close(false);
+    });
+  } else {
+    icon.innerHTML = clock;
+    title.textContent = "Pagamento pendente";
+    body.innerHTML = "<p>Seu pagamento está aguardando confirmação. " +
+      "Assim que for aprovado, a loja recebe e prepara seu pedido. " +
+      "Seu carrinho continua guardado aqui.</p>";
+    actions.innerHTML =
+      '<button class="return-primary" id="return-close" type="button">Entendi</button>' +
+      '<button class="return-secondary" id="return-cart" type="button">' +
+        "Ver carrinho</button>";
+    document.getElementById("return-close").addEventListener("click", function(){
+      close(false);
+    });
+    document.getElementById("return-cart").addEventListener("click", function(){
+      close(false);
+      openCart();
+    });
+  }
+  overlay.hidden = false;
+  document.body.classList.add("menu-open");
+  var primary = actions.querySelector(".return-primary");
+  if (primary) primary.focus();
+}
+function handlePaymentReturn(){
+  var status = null;
+  try {
+    status = new URLSearchParams(window.location.search).get("pagamento");
+  } catch (e) { return; }
+  if (status !== "aprovado" && status !== "recusado" && status !== "pendente") {
+    return;
+  }
+  var order = loadPendingOrder();
+  if (order && order.customer) fillCustomer(order.customer);
+  if (status === "aprovado") {
+    cart = [];
+    renderCart();
+  } else if (order && order.cart && order.cart.length) {
+    cart = order.cart;
+    renderCart();
+  }
+  showReturn(status, order);
+}
 renderCart();
+handlePaymentReturn();
 </script>
 </body>
 </html>

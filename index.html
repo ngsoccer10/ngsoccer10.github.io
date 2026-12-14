@@ -197,6 +197,15 @@ button.slide{display:block;border:0;padding:0;background:none}
   transition:border-color .15s,color .15s}
 .wa-btn:hover{border-color:var(--gold);color:var(--gold-bright)}
 .wa-btn svg{flex:none}
+/* COMPRAR AGORA: botão principal (dourado), acima do WhatsApp */
+.buy-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;
+  border:1px solid transparent;background:var(--gold);color:#141005;
+  font-weight:700;font-size:13.5px;letter-spacing:.03em;border-radius:999px;
+  padding:10px 14px;min-height:44px;margin-top:9px;text-align:center;
+  transition:background .15s}
+.buy-btn:hover{background:var(--gold-bright)}
+.card .wa-btn{margin-top:0}
+.card.soldout .wa-btn{margin-top:9px}
 .empty{display:none;text-align:center;color:var(--muted);padding:56px 16px}
 .empty.show{display:block}
 .empty-title{font-size:20px;font-weight:600;color:var(--ink);margin:0}
@@ -249,9 +258,14 @@ dialog::backdrop{background:rgba(0,0,0,.75)}
 .sheet-body{padding:18px 20px 22px;display:flex;flex-direction:column;gap:10px}
 .sheet h2{margin:0;font-size:21px;font-weight:700;line-height:1.25;color:var(--ink)}
 .sheet .price{font-size:24px}
-.sheet .wa-btn{background:var(--gold);border-color:transparent;color:#141005;
-  font-size:15px;padding:13px 16px;min-height:50px}
-.sheet .wa-btn:hover{background:var(--gold-bright);color:#141005}
+.sheet .buy-btn{font-size:15px;padding:14px 16px;min-height:52px}
+.sheet .wa-btn{margin-top:0;background:transparent;border-color:var(--line);
+  color:var(--ink);font-size:14px;padding:11px 16px;min-height:46px}
+.sheet .wa-btn:hover{border-color:var(--gold);color:var(--gold-bright)}
+/* esgotado: sem COMPRAR AGORA, o WhatsApp volta a ser o botão principal */
+.sheet .wa-btn.wa-primary{background:var(--gold);border-color:transparent;
+  color:#141005;font-size:15px;padding:13px 16px;min-height:50px;margin-top:9px}
+.sheet .wa-btn.wa-primary:hover{background:var(--gold-bright);color:#141005}
 .close{position:absolute;top:12px;right:12px;z-index:3;width:42px;height:42px;border-radius:50%;
   border:0;background:rgba(5,5,6,.75);color:#fff;font-size:17px;line-height:1;
   display:flex;align-items:center;justify-content:center}
@@ -415,7 +429,7 @@ dialog::backdrop{background:rgba(0,0,0,.75)}
 .cart-continue:hover{color:var(--ink)}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  .drawer,.cart-drawer,.scrim,.wa-btn,.switch,.switch::after,.dot::before{transition:none}
+  .drawer,.cart-drawer,.scrim,.wa-btn,.buy-btn,.switch,.switch::after,.dot::before{transition:none}
   .size-picker.attention{animation:none}
 }
 </style>
@@ -586,14 +600,15 @@ dialog::backdrop{background:rgba(0,0,0,.75)}
       </div>
       <div class="price-row"><span class="price" id="detail-price"></span><span class="price-note" id="detail-price-note"></span></div>
       <p class="price-breakdown" id="price-breakdown" hidden></p>
-      <a class="wa-btn" id="detail-wa" href="#" target="_blank" rel="noopener">
-        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.9-4.45 9.9-9.91C21.94 6.45 17.5 2 12.04 2zm0 18.13a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.55-3.7 8.24-8.24 8.24zm4.52-6.16c-.25-.13-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.13-1.05-.39-2-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.85-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.13.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.6.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.29z"/></svg>
-        Pedir no WhatsApp
-      </a>
+      <button class="buy-btn" id="buy-now" type="button">COMPRAR AGORA</button>
       <button class="add-cart-btn" id="add-cart" type="button">
         <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/><path d="M3 3h2l2.4 12.2a1.5 1.5 0 0 0 1.5 1.2h7.9a1.5 1.5 0 0 0 1.5-1.2L20 7H6"/></svg>
         Adicionar ao carrinho
       </button>
+      <a class="wa-btn" id="detail-wa" href="#" target="_blank" rel="noopener">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.9-4.45 9.9-9.91C21.94 6.45 17.5 2 12.04 2zm0 18.13a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.55-3.7 8.24-8.24 8.24zm4.52-6.16c-.25-.13-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.13-1.05-.39-2-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.85-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.13.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.6.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.29z"/></svg>
+        Pedir no WhatsApp
+      </a>
     </div>
   </div>
 </dialog>
@@ -2233,6 +2248,8 @@ PRODUCTS.forEach(function(p, idx){
     '<div class="card-body">' +
       '<h4>' + p.name + (p.type === "jogador" ? " — Versão jogador" : "") + '</h4>' +
       '<span class="price">' + p.price + '</span>' +
+      (isSoldOut(p) ? '' :
+        '<button type="button" class="buy-btn">COMPRAR AGORA</button>') +
       '<a class="wa-btn" href="' + waLink(p) + '" target="_blank" rel="noopener">' + waIcon + 'Pedir no WhatsApp</a>' +
     '</div>';
   var gallery = initGallery(card.querySelector(".gallery"));
@@ -2240,6 +2257,19 @@ PRODUCTS.forEach(function(p, idx){
     btn.addEventListener("click", function(){
       openDetail(p, Number(gallery.dataset.index || 0));
     });
+  });
+  /* COMPRAR AGORA no card: com um tamanho só disponível, adiciona direto
+     e abre o carrinho/checkout; senão abre a tela da camisa para a
+     pessoa escolher o tamanho (e personalizar, se quiser) */
+  var buyBtn = card.querySelector(".buy-btn");
+  if (buyBtn) buyBtn.addEventListener("click", function(){
+    var available = sortedSizes(p).filter(function(o){ return !o.out; });
+    if (available.length === 1) {
+      addItemToCart(p, available[0].s, false, "", "");
+      openCart();
+    } else {
+      openDetail(p, Number(gallery.dataset.index || 0));
+    }
   });
   grids[homeKey(p)].appendChild(card);
 });
@@ -2494,7 +2524,9 @@ function openDetail(p, startIdx){
   staticSizes.innerHTML = sold ? sizesHtml(p, true) : "";
   sizePicker.style.display = sold ? "none" : "";
   persBox.style.display = sold ? "none" : "";
+  document.getElementById("buy-now").style.display = sold ? "none" : "";
   document.getElementById("add-cart").style.display = sold ? "none" : "";
+  document.getElementById("detail-wa").classList.toggle("wa-primary", sold);
   document.getElementById("size-note").style.display =
     (!sold && p.avail && p.avail.esg.length) ? "" : "none";
   var opts = document.getElementById("size-options");
@@ -2550,14 +2582,17 @@ persNumber.addEventListener("input", function(){
   persNumber.value = persNumber.value.replace(/\D/g, "").slice(0, 2);
   updateDetailOrder();
 });
+function warnChooseSize(){
+  sizeHint.hidden = false;
+  sizePicker.classList.remove("attention");
+  void sizePicker.offsetWidth;
+  sizePicker.classList.add("attention");
+  sizePicker.scrollIntoView({ behavior:"smooth", block:"center" });
+}
 document.getElementById("detail-wa").addEventListener("click", function(e){
   if (current && !isSoldOut(current) && !detailSize) {
     e.preventDefault();
-    sizeHint.hidden = false;
-    sizePicker.classList.remove("attention");
-    void sizePicker.offsetWidth;
-    sizePicker.classList.add("attention");
-    sizePicker.scrollIntoView({ behavior:"smooth", block:"center" });
+    warnChooseSize();
   }
 });
 document.getElementById("detail-close").addEventListener("click", function(){ dialog.close(); });
@@ -2869,24 +2904,14 @@ document.getElementById("cart-items").addEventListener("click", function(e){
   else return;
   renderCart();
 });
-document.getElementById("add-cart").addEventListener("click", function(){
-  if (!current || isSoldOut(current)) return;
-  if (!detailSize) {
-    sizeHint.hidden = false;
-    sizePicker.classList.remove("attention");
-    void sizePicker.offsetWidth;
-    sizePicker.classList.add("attention");
-    sizePicker.scrollIntoView({ behavior:"smooth", block:"center" });
-    return;
-  }
-  var pers = persCheck.checked;
+function addItemToCart(product, size, pers, nameValue, numberValue){
   var item = {
-    product: current,
-    size: detailSize,
+    product: product,
+    size: size,
     pers: pers,
-    persName: pers ? persName.value.trim() : "",
-    persNumber: pers ? persNumber.value.trim() : "",
-    unit: priceValue(current) + (pers ? PERS_PRICE : 0),
+    persName: pers ? nameValue : "",
+    persNumber: pers ? numberValue : "",
+    unit: priceValue(product) + (pers ? PERS_PRICE : 0),
     qty: 1
   };
   var key = [item.product.name, item.product.type, item.product.season,
@@ -2894,9 +2919,23 @@ document.getElementById("add-cart").addEventListener("click", function(){
   var existing = cart.filter(function(i){ return i.key === key; })[0];
   if (existing) existing.qty++;
   else { item.key = key; cart.push(item); }
+}
+/* COMPRAR AGORA e Adicionar ao carrinho na tela da camisa: respeitam o
+   tamanho e a personalização escolhidos e abrem o carrinho/checkout
+   (formulário de dados para entrega + Pagar com Pix ou cartão) */
+function addCurrentAndOpenCart(){
+  if (!current || isSoldOut(current)) return;
+  if (!detailSize) {
+    warnChooseSize();
+    return;
+  }
+  addItemToCart(current, detailSize, persCheck.checked,
+    persName.value.trim(), persNumber.value.trim());
   dialog.close();
   openCart();
-});
+}
+document.getElementById("buy-now").addEventListener("click", addCurrentAndOpenCart);
+document.getElementById("add-cart").addEventListener("click", addCurrentAndOpenCart);
 
 /* ---------- retorno do Mercado Pago (?pagamento=...) ---------- */
 function cleanReturnUrl(){

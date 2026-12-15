@@ -1381,16 +1381,11 @@ var RAW = [
   /* modelos novos das fotos do usuário em 14/12/2026 (versão torcedor) */
   ["Flamengo","Preta Especial Assinatura","flamengo-preta-especial-assinatura"],
   ["Vasco","Amarela","vasco-amarela"],
-  ["Lazio","Azul-Marinho","lazio-azul-marinho"],
-  /* produto temporário de teste de compra (R$ 20,00), escondido da grade
-     e das categorias — só aparece buscando "teste". Remover depois do teste. */
-  ["NGSoccer10","TESTE da loja","teste-loja","Camisa TESTE da loja (não comprar)"]
+  ["Lazio","Azul-Marinho","lazio-azul-marinho"]
 ];
 /* preço da loja, tipo e galeria de cada modelo (ofertas marcadas com offer:true;
    galerias completadas com todas as imagens do fornecedor em 14/12/2026) */
 var SPECIAL = {
-  /* teste de compra: R$ 20,00, fora das ofertas e escondido da vitrine (hidden) */
-  "teste-loja": { price:"R$ 20,00", hidden:true, views:[["Frente","frente","frente"],["Costas","costas","costas"]] },
   "atletico-mineiro-preta-dourada": { offer:true, price:"R$ 109,99", views:[["Frente","frente","frente"],["Costas","costas","costas"],["Detalhe","galeria-3","detalhe"],["Detalhe","galeria-4","detalhe"]] },
   "botafogo-listrada": { offer:true, price:"R$ 109,99", views:[["Frente","frente","frente"],["Costas","costas","costas"],["Detalhe","galeria-3","detalhe"],["Detalhe","galeria-4","detalhe"]] },
   "atletico-mineiro-treino": { offer:true, price:"R$ 109,99", views:[["Frente","frente","frente"],["Costas","costas","costas"],["Detalhe","galeria-3","detalhe"],["Detalhe","galeria-4","detalhe"]] },
@@ -1972,7 +1967,6 @@ var TYPE_LABELS = { torcedor:"Versão torcedor", jogador:"Versão jogador", infa
    esg = tamanhos esgotados (riscados no site). Modelo sem entrada aqui não teve
    correspondência clara no fornecedor e mantém os tamanhos padrão P–GG. */
 var AVAILABILITY = {
-  "teste-loja": { disp:["P", "M", "G", "GG"], esg:[] },
   "atletico-mineiro-preta-dourada": { disp:["M", "GG"], esg:["P", "G", "XGG"] },
   "botafogo-listrada": { disp:["P", "3XG", "4XG"], esg:["M", "G", "GG", "XGG"] },
   "atletico-mineiro-treino": { disp:["GG"], esg:["P", "M", "G", "XGG"] },

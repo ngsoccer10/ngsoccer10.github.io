@@ -132,6 +132,7 @@ button.slide{display:block;border:0;padding:0;background:none}
 .badge{position:absolute;top:10px;left:10px;z-index:2;font-size:11.5px;font-weight:700;
   letter-spacing:.05em;text-transform:uppercase;border-radius:999px;padding:4px 10px}
 .badge.soldout{background:rgba(8,8,9,.85);color:#fff}
+.badge.new{background:var(--gold);color:#141005}
 .card.soldout .photo img{filter:grayscale(.55);opacity:.82}
 .card-body{padding:12px 2px 0;display:flex;flex-direction:column;gap:4px;flex:1;text-align:center}
 .card h4{margin:0;font-size:14.5px;font-weight:600;line-height:1.35;min-height:2.7em;
@@ -663,6 +664,7 @@ table.measures td:first-child{font-weight:700;color:var(--ink)}
   <div class="product-main">
     <div class="photo gallery product-gallery" id="product-gallery">
       <span class="badge soldout" id="product-soldout" hidden>Esgotado</span>
+      <span class="badge new" id="product-badge" hidden>NOVIDADE</span>
       <div class="gallery-track" id="product-track" aria-label="Fotos da camisa — arraste para o lado para ver frente, verso e detalhes"></div>
       <div class="dots" id="product-dots" role="group" aria-label="Escolher foto"></div>
     </div>
@@ -1273,6 +1275,7 @@ var RAW = [
   ["Juventus","I Listrada","juventus-i-listrada-2026-27"],
   ["Lazio","I Azul","lazio-i-azul-2025-26"],
   ["Liverpool","I Vermelha","liverpool-i-vermelha-2026-27"],
+  ["Liverpool","II Branca","liverpool-ii-branca-2025-26"],
   ["Liverpool","Treino Vermelha","liverpool-treino-vermelha-2025-26"],
   ["Liverpool","I","jogador-liverpool-i-2024-25"],
   ["Manchester City","III Preta","manchester-city-iii-preta-2025-26"],
@@ -1290,6 +1293,9 @@ var RAW = [
   ["Milan","I","jogador-milan-i-2025-26"],
   ["Milan","II Branca","jogador-milan-ii-branca-2025-26"],
   ["Milan","Kaká 2007","retro-milan-kaka-2007"],
+  /* lote de fotos do usuário em 17/12/2026 (versão torcedor, selo NOVIDADE) */
+  ["Napoli","I Azul","napoli-i-azul-2025-26"],
+  ["Napoli","II Branca","napoli-ii-branca-2025-26"],
   ["Olympique de Marselha","I Branca","olympique-de-marselha-i-branca-2024-25"],
   ["PSG","Especial Preta","psg-especial-preta-2026-27"],
   ["PSG","I Azul","psg-i-azul-2026-27"],
@@ -1363,7 +1369,8 @@ var RAW = [
   ["Lazio","Azul-Marinho","lazio-azul-marinho"]
 ];
 /* preço da loja, tipo e galeria de cada modelo (ofertas marcadas com offer:true;
-   galerias completadas com todas as imagens do fornecedor em 14/12/2026) */
+   selo NOVIDADE com badge:"NOVIDADE"; galerias completadas com todas as
+   imagens do fornecedor em 14/12/2026) */
 var SPECIAL = {
   "atletico-mineiro-preta-dourada": { offer:true, price:"R$ 119,90", views:[["Frente","frente","frente"],["Costas","costas","costas"],["Detalhe","galeria-3","detalhe"],["Detalhe","galeria-4","detalhe"]] },
   "botafogo-listrada": { offer:true, price:"R$ 119,90", views:[["Frente","frente","frente"],["Costas","costas","costas"],["Detalhe","galeria-3","detalhe"],["Detalhe","galeria-4","detalhe"]] },
@@ -1567,11 +1574,12 @@ var SPECIAL = {
   "jogador-chelsea-i-2025-26": { price:"R$ 160,00", type:"jogador", views:[["Frente","frente","frente"],["Costas","galeria-2","costas"],["Detalhe","galeria-3","detalhe"],["Detalhe","galeria-4","detalhe"]] },
   "inter-de-milao-i-listrada-2026-27": { price:"R$ 135,00", views:[["Frente","frente","frente"],["Costas","galeria-2","costas"]] },
   "inter-de-milao-i-listrada-2025-26": { price:"R$ 135,00", views:[["Frente","frente","frente"],["Costas","galeria-2","costas"],["Detalhe","galeria-3","detalhe"],["Detalhe","galeria-4","detalhe"]] },
-  "inter-de-milao-ii-branca-2025-26": { price:"R$ 135,00", views:[["Frente","frente","frente"],["Costas","galeria-2","costas"],["Detalhe","galeria-3","detalhe"],["Detalhe","galeria-4","detalhe"]] },
+  "inter-de-milao-ii-branca-2025-26": { price:"R$ 135,00", views:[["Frente","frente","frente"],["Costas","galeria-2","costas"]] },
   "inter-de-milao-iii-total-90-2025-26": { price:"R$ 135,00", views:[["Frente","frente","frente"],["Costas","galeria-2","costas"],["Detalhe","galeria-3","detalhe"],["Detalhe","galeria-4","detalhe"]] },
   "juventus-i-listrada-2026-27": { price:"R$ 135,00", views:[["Frente","frente","frente"],["Costas","galeria-2","costas"],["Detalhe","galeria-3","detalhe"],["Detalhe","galeria-4","detalhe"]] },
-  "lazio-i-azul-2025-26": { price:"R$ 135,00", views:[["Frente","frente","frente"],["Costas","galeria-2","costas"],["Detalhe","galeria-3","detalhe"],["Detalhe","galeria-4","detalhe"]] },
+  "lazio-i-azul-2025-26": { price:"R$ 135,00", views:[["Frente","frente","frente"],["Costas","galeria-2","costas"],["Escudo","galeria-3","detalhe do escudo"],["Gola","galeria-4","detalhe da gola"]] },
   "liverpool-i-vermelha-2026-27": { price:"R$ 135,00", views:[["Frente","frente","frente"],["Costas","galeria-2","costas"]] },
+  "liverpool-ii-branca-2025-26": { price:"R$ 135,00", badge:"NOVIDADE", views:[["Frente","frente","frente"],["Costas","galeria-2","costas"]] },
   "liverpool-treino-vermelha-2025-26": { price:"R$ 135,00", views:[["Frente","frente","frente"],["Costas","galeria-2","costas"],["Detalhe","galeria-3","detalhe"]] },
   "jogador-liverpool-i-2024-25": { price:"R$ 160,00", type:"jogador", views:[["Frente","frente","frente"],["Costas","galeria-2","costas"]] },
   "manchester-city-iii-preta-2025-26": { price:"R$ 135,00", views:[["Frente","frente","frente"],["Costas","galeria-2","costas"],["Detalhe","galeria-3","detalhe"],["Detalhe","galeria-4","detalhe"]] },
@@ -1589,6 +1597,8 @@ var SPECIAL = {
   "jogador-milan-i-2025-26": { price:"R$ 160,00", type:"jogador", views:[["Frente","frente","frente"],["Costas","galeria-2","costas"],["Detalhe","galeria-3","detalhe"],["Detalhe","galeria-4","detalhe"]] },
   "jogador-milan-ii-branca-2025-26": { price:"R$ 160,00", type:"jogador", views:[["Frente","frente","frente"],["Costas","galeria-2","costas"],["Detalhe","galeria-3","detalhe"]] },
   "retro-milan-kaka-2007": { price:"R$ 160,00", type:"retro", views:[["Frente","frente","frente"],["Costas","galeria-2","costas"],["Detalhe","galeria-3","detalhe"],["Detalhe","galeria-4","detalhe"],["Detalhe","galeria-5","detalhe"]] },
+  "napoli-i-azul-2025-26": { price:"R$ 135,00", badge:"NOVIDADE", views:[["Frente","frente","frente"],["Costas","galeria-2","costas"]] },
+  "napoli-ii-branca-2025-26": { price:"R$ 135,00", badge:"NOVIDADE", views:[["Frente","frente","frente"],["Costas","galeria-2","costas"]] },
   "olympique-de-marselha-i-branca-2024-25": { price:"R$ 135,00", views:[["Frente","frente","frente"],["Costas","galeria-2","costas"],["Detalhe","galeria-3","detalhe"],["Detalhe","galeria-4","detalhe"]] },
   "psg-especial-preta-2026-27": { price:"R$ 135,00", views:[["Frente","frente","frente"],["Costas","galeria-2","costas"],["Detalhe","galeria-3","detalhe"],["Detalhe","galeria-4","detalhe"]] },
   "psg-i-azul-2026-27": { price:"R$ 135,00", views:[["Frente","frente","frente"],["Costas","galeria-2","costas"],["Detalhe","galeria-3","detalhe"],["Detalhe","galeria-4","detalhe"]] },
@@ -1605,7 +1615,7 @@ var SPECIAL = {
   "roma-ii-branca-2025-26": { price:"R$ 135,00", views:[["Frente","frente","frente"],["Costas","galeria-2","costas"],["Detalhe","galeria-3","detalhe"],["Detalhe","galeria-4","detalhe"]] },
   "roma-i-2024-25": { price:"R$ 135,00", views:[["Frente","frente","frente"],["Costas","galeria-2","costas"],["Detalhe","galeria-3","detalhe"],["Detalhe","galeria-4","detalhe"]] },
   "roma-iii-2024-25": { price:"R$ 135,00", views:[["Frente","frente","frente"],["Costas","galeria-2","costas"],["Detalhe","galeria-3","detalhe"]] },
-  "sporting-i-listrada-2025-26": { price:"R$ 135,00", views:[["Frente","frente","frente"],["Costas","galeria-2","costas"],["Detalhe","galeria-3","detalhe"],["Detalhe","galeria-4","detalhe"]] },
+  "sporting-i-listrada-2025-26": { price:"R$ 135,00", views:[["Frente","frente","frente"],["Costas","galeria-2","costas"]] },
   "tottenham-i-branca-2025-26": { price:"R$ 135,00", views:[["Frente","frente","frente"],["Costas","galeria-2","costas"],["Detalhe","galeria-3","detalhe"]] },
   "tottenham-ii-preta-2025-26": { price:"R$ 135,00", views:[["Frente","frente","frente"],["Costas","galeria-2","costas"],["Detalhe","galeria-3","detalhe"],["Detalhe","galeria-4","detalhe"]] },
   "tottenham-iii-total-90-2025-26": { price:"R$ 135,00", views:[["Frente","frente","frente"],["Costas","galeria-2","costas"],["Detalhe","galeria-3","detalhe"],["Detalhe","galeria-4","detalhe"]] },
@@ -1816,6 +1826,7 @@ var SEASONS = {
   "juventus-i-listrada-2026-27":"2026/27",
   "lazio-i-azul-2025-26":"2025/26",
   "liverpool-i-vermelha-2026-27":"2026/27",
+  "liverpool-ii-branca-2025-26":"2025/26",
   "liverpool-treino-vermelha-2025-26":"2025/26",
   "jogador-liverpool-i-2024-25":"2024/25",
   "manchester-city-iii-preta-2025-26":"2025/26",
@@ -1833,6 +1844,8 @@ var SEASONS = {
   "jogador-milan-i-2025-26":"2025/26",
   "jogador-milan-ii-branca-2025-26":"2025/26",
   "retro-milan-kaka-2007":"2007",
+  "napoli-i-azul-2025-26":"2025/26",
+  "napoli-ii-branca-2025-26":"2025/26",
   "olympique-de-marselha-i-branca-2024-25":"2024/25",
   "psg-especial-preta-2026-27":"2026/27",
   "psg-i-azul-2026-27":"2026/27",
@@ -1939,12 +1952,14 @@ var TEAM_CATEGORY = {
   "Suíça":"selecoes", "Brasil":"selecoes", "Holanda":"selecoes", "Alemanha":"selecoes", "Portugal":"selecoes",
   "Argentina":"selecoes", "Itália":"selecoes",
   "Al-Hilal":"outros", "Boca Juniors":"outros", "River Plate":"outros", "Inter Miami":"outros",
-  "Ceará":"brasileiros", "Cuiabá":"brasileiros", "Fortaleza":"brasileiros", "Náutico":"brasileiros", "Paysandu":"brasileiros", "Remo":"brasileiros", "Vitória":"brasileiros", "Borussia Dortmund":"europeus", "Inter de Milão":"europeus", "Lazio":"europeus", "Milan":"europeus", "Sporting":"europeus", "Tottenham":"europeus", "West Ham":"europeus", "Wolves":"europeus", "Bélgica":"selecoes", "Chile":"selecoes", "Colômbia":"selecoes", "Escócia":"selecoes", "Espanha":"selecoes", "Estados Unidos":"selecoes", "França":"selecoes", "Inglaterra":"selecoes", "Japão":"selecoes", "México":"selecoes", "Noruega":"selecoes", "Al-Nassr":"outros"
+  "Ceará":"brasileiros", "Cuiabá":"brasileiros", "Fortaleza":"brasileiros", "Náutico":"brasileiros", "Paysandu":"brasileiros", "Remo":"brasileiros", "Vitória":"brasileiros", "Borussia Dortmund":"europeus", "Inter de Milão":"europeus", "Lazio":"europeus", "Milan":"europeus", "Napoli":"europeus", "Sporting":"europeus", "Tottenham":"europeus", "West Ham":"europeus", "Wolves":"europeus", "Bélgica":"selecoes", "Chile":"selecoes", "Colômbia":"selecoes", "Escócia":"selecoes", "Espanha":"selecoes", "Estados Unidos":"selecoes", "França":"selecoes", "Inglaterra":"selecoes", "Japão":"selecoes", "México":"selecoes", "Noruega":"selecoes", "Al-Nassr":"outros"
 };
 var TYPE_LABELS = { torcedor:"Versão torcedor", jogador:"Versão jogador", infantil:"Kit infantil", femininas:"Feminina", retro:"Retrô" };
 /* disponibilidade conferida no fornecedor em 14/12/2026 e atualizada em
    16/12/2026 e 17/12/2026 (Santos III Preta sem o P; Flamengo Preta Especial
-   Assinatura conferida: P–GG disponíveis, XGG esgotado):
+   Assinatura conferida: P–GG disponíveis, XGG esgotado; lote de fotos do
+   usuário em 17/12/2026: Napoli I Azul, Napoli II Branca e Liverpool II
+   Branca com P–XGG disponíveis):
    disp = tamanhos em estoque,
    esg = tamanhos esgotados (riscados no site). Modelo sem entrada aqui não teve
    correspondência clara no fornecedor e mantém os tamanhos padrão P–GG. */
@@ -2241,7 +2256,10 @@ var AVAILABILITY = {
   "lazio-azul-marinho": { disp:["P", "M", "G", "GG", "XGG"], esg:[] },
   "jogador-inter-miami-ii-2025-26": { disp:[], esg:["P", "M", "G", "GG", "XGG"] },
   "river-plate-i-branca-2026-27": { disp:[], esg:["P", "M", "G", "GG", "XGG"] },
-  "flamengo-preta-especial-assinatura": { disp:["P", "M", "G", "GG"], esg:["XGG"] }
+  "flamengo-preta-especial-assinatura": { disp:["P", "M", "G", "GG"], esg:["XGG"] },
+  "napoli-i-azul-2025-26": { disp:["P", "M", "G", "GG", "XGG"], esg:[] },
+  "napoli-ii-branca-2025-26": { disp:["P", "M", "G", "GG", "XGG"], esg:[] },
+  "liverpool-ii-branca-2025-26": { disp:["P", "M", "G", "GG", "XGG"], esg:[] }
 };
 var PRODUCTS = RAW.map(function(r){
   var sp = SPECIAL[r[2]];
@@ -2256,6 +2274,7 @@ var PRODUCTS = RAW.map(function(r){
     types: (RETRO[r[2]] && type !== "retro") ? [type,"retro"] : [type],
     price: sp ? sp.price : PRICE,
     avail: AVAILABILITY[r[2]] || null,
+    badge: (sp && sp.badge) || "",
     offer: !sp || !!sp.offer,
     hidden: !!(sp && sp.hidden),
     views: viewDefs.map(function(v){
@@ -2560,7 +2579,7 @@ PRODUCTS.forEach(function(p, idx){
   card.dataset.name = norm(p.name);
   card.dataset.search = norm(p.team + " " + p.name + " " + p.season + " " + p.typeLabel + " " + p.type +
     " " + (CATEGORIES.filter(function(c){ return c.key === p.category; })[0] || {}).label +
-    (p.offer ? " oferta ofertas" : ""));
+    (p.offer ? " oferta ofertas" : "") + (p.badge ? " novidade" : ""));
   card._product = p;
   var slides = p.views.map(function(v, i){
     return '<button type="button" class="slide open" aria-label="Ver ' + p.name +
@@ -2572,7 +2591,8 @@ PRODUCTS.forEach(function(p, idx){
     '<div class="photo gallery">' +
       '<div class="gallery-track" aria-label="Fotos de ' + p.name +
         ' — arraste para o lado para ver frente, verso e detalhes">' + slides + '</div>' +
-      (isSoldOut(p) ? '<span class="badge soldout">Esgotado</span>' : '') +
+      (isSoldOut(p) ? '<span class="badge soldout">Esgotado</span>'
+        : (p.badge ? '<span class="badge new">' + p.badge + '</span>' : '')) +
       dotsHtml(p.views, p.name) +
     '</div>' +
     '<div class="card-body">' +
@@ -2855,6 +2875,9 @@ function openProduct(p, startIdx){
     p.typeLabel + (p.season ? " · " + seasonText(p) : "");
   var sold = isSoldOut(p);
   document.getElementById("product-soldout").hidden = !sold;
+  var badgeEl = document.getElementById("product-badge");
+  badgeEl.textContent = p.badge || "";
+  badgeEl.hidden = sold || !p.badge;
   var staticSizes = document.getElementById("product-sizes-static");
   staticSizes.style.display = sold ? "" : "none";
   staticSizes.innerHTML = sold ? sizesHtml(p, true) : "";

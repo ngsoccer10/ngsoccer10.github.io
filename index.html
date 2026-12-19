@@ -1959,7 +1959,10 @@ var TEAM_CATEGORY = {
 };
 var TYPE_LABELS = { torcedor:"Versão torcedor", jogador:"Versão jogador", infantil:"Kit infantil", femininas:"Feminina", retro:"Retrô" };
 /* disponibilidade conferida no fornecedor em 14/12/2026 e atualizada em
-   16/12/2026 e 17/12/2026 (Santos III Preta sem o P; Flamengo Preta Especial
+   16/12/2026, 17/12/2026 e 19/12/2026 (19/12: Cruzeiro I Azul Estrelas,
+   Barcelona I e Barcelona II Preta e Roxa sem o M; Santos Listrada esgotada;
+   Roma II só M; Flamengo Preta Lima sem o GG. Santos III Preta sem o P;
+   Flamengo Preta Especial
    Assinatura conferida: P–GG disponíveis, XGG esgotado; lote de fotos do
    usuário em 17/12/2026: Napoli I Azul, Napoli II Branca e Liverpool II
    Branca com P–XGG disponíveis; ainda em 17/12/2026, a pedido do usuário,
@@ -1991,7 +1994,7 @@ var AVAILABILITY = {
   "corinthians-preta": { disp:["P", "M", "G", "GG", "XGG", "3XG"], esg:[] },
   "holanda-azul": { disp:["P"], esg:["M", "G", "GG", "XGG"] },
   "alemanha-rosa-roxa": { disp:["P"], esg:["M", "G", "GG", "XGG"] },
-  "flamengo-preta-lima": { disp:["P", "M", "G", "GG", "XGG"], esg:[] },
+  "flamengo-preta-lima": { disp:["P", "M", "G", "XGG"], esg:["GG"] },
   "psg-branca": { disp:["P", "M", "G", "GG", "XGG"], esg:[] },
   "manchester-united-azul": { disp:["P", "M", "G", "GG", "XGG"], esg:[] },
   "flamengo-branca-marrom-lima": { disp:[], esg:["P", "M", "G", "GG", "XGG"] },
@@ -2018,7 +2021,7 @@ var AVAILABILITY = {
   "gremio-celeste-branca": { disp:["M", "G", "GG"], esg:["P", "XGG"] },
   "internacional-vermelha": { disp:["M", "G", "GG", "XGG"], esg:["P"] },
   "chelsea-preta-azul": { disp:["GG", "XGG", "3XG"], esg:["P", "M", "G"] },
-  "barcelona-preta-roxa": { disp:["P", "M", "G", "GG", "XGG"], esg:[] },
+  "barcelona-preta-roxa": { disp:["P", "G", "GG", "XGG"], esg:["M"] },
   "flamengo-vermelha-retro": { disp:["M", "G", "GG", "XGG"], esg:["P"] },
   "corinthians-azul": { disp:["P", "M", "G", "GG", "XGG"], esg:[] },
   "sao-paulo-branca": { disp:["P", "M", "G", "GG", "XGG"], esg:[] },
@@ -2032,7 +2035,7 @@ var AVAILABILITY = {
   "flamengo-marrom-bege": { disp:["P", "M", "G", "GG", "XGG"], esg:[] },
   "fluminense-tricolor-listrada": { disp:["P"], esg:["M", "G", "GG", "XGG"] },
   "fluminense-branca": { disp:["GG"], esg:["P", "M", "G", "XGG"] },
-  "santos-listrada": { disp:["G"], esg:["P", "M", "GG", "XGG"] },
+  "santos-listrada": { disp:[], esg:["P", "M", "G", "GG", "XGG"] },
   "vasco-branca-faixa": { disp:["G", "GG"], esg:["P", "M", "XGG"] },
   "bayern-munique-branca": { disp:["P"], esg:["M", "G", "GG", "XGG"] },
   "portugal-vermelha": { disp:["XGG"], esg:["P", "M", "G", "GG", "3XG"] },
@@ -2057,7 +2060,7 @@ var AVAILABILITY = {
   "sport-recife": { disp:["P", "M", "G", "GG", "XGG"], esg:[] },
   "santa-cruz": { disp:["GG", "XGG"], esg:["P", "M", "G"] },
   "atletico-mineiro-listrada": { disp:["P", "M", "G", "GG"], esg:["XGG"] },
-  "cruzeiro-azul-estrelas": { disp:["P", "M", "G", "GG", "XGG"], esg:[] },
+  "cruzeiro-azul-estrelas": { disp:["P", "G", "GG", "XGG"], esg:["M"] },
   "flamengo-iii-vermelha": { disp:["P", "M", "GG"], esg:["G", "XGG"] },
   "kit-infantil-flamengo-rubro-negro": { disp:["20 (6-7 ANOS)", "22 (7-8 ANOS)", "24 (8-9 ANOS)", "26 (10-11 ANOS)", "28 (12-13 ANOS)"], esg:["16 (2-3 ANOS)", "18 (4-5 ANOS)"] },
   "kit-infantil-flamengo-bege-dourado": { disp:["22 (7-8 ANOS)", "24 (8-9 ANOS)"], esg:["18 (4-5 ANOS)", "20 (6-7 ANOS)", "26 (10-11 ANOS)", "28 (12-13 ANOS)"] },
@@ -2157,7 +2160,7 @@ var AVAILABILITY = {
   "atletico-de-madrid-ii-azul-2025-26": { disp:["M", "G", "GG"], esg:["P", "XGG"] },
   "atletico-de-madrid-iii-total-90-2025-26": { disp:["P", "M"], esg:["G", "GG", "XGG", "3XG"] },
   "atletico-de-madrid-iii-azul-2024-25": { disp:["M", "G"], esg:["P", "GG", "XGG"] },
-  "barcelona-i-2026-27": { disp:["M", "G", "GG", "XGG"], esg:["P"] },
+  "barcelona-i-2026-27": { disp:["G", "GG", "XGG"], esg:["P", "M"] },
   "barcelona-iii-2026-27": { disp:["M", "GG", "XGG"], esg:["P", "G"] },
   "barcelona-iii-total-90-2025-26": { disp:["GG", "XGG"], esg:["P", "M", "G", "3XG", "4XG"] },
   "kit-infantil-barcelona-iii-verde-limao-2024-25": { disp:[], esg:["16 (2-3 ANOS)", "18 (4-5 ANOS)", "20 (6-7 ANOS)", "24 (8-9 ANOS)", "26 (10-11 ANOS)", "28 (12-13 ANOS)"] },
@@ -2206,7 +2209,7 @@ var AVAILABILITY = {
   "real-madrid-edicao-especial-branca-2024-25": { disp:["XGG"], esg:["P", "M", "G", "GG"] },
   "jogador-real-madrid-iii-2025-26": { disp:[], esg:["P", "M", "G", "GG", "XGG"] },
   "jogador-real-madrid-ii-2024-25": { disp:[], esg:["P", "M", "G", "GG", "XGG"] },
-  "roma-ii-2026-27": { disp:["P", "M"], esg:["G", "GG", "XGG"] },
+  "roma-ii-2026-27": { disp:["M"], esg:["P", "G", "GG", "XGG"] },
   "roma-ii-branca-2025-26": { disp:[], esg:["P", "M", "G", "GG", "XGG", "3XG"] },
   "roma-i-2024-25": { disp:[], esg:["P", "M", "G", "GG", "XGG"] },
   "roma-iii-2024-25": { disp:[], esg:["P", "M", "G", "GG", "XGG"] },

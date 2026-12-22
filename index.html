@@ -1971,7 +1971,10 @@ var TEAM_CATEGORY = {
 };
 var TYPE_LABELS = { torcedor:"Versão torcedor", jogador:"Versão jogador", infantil:"Kit infantil", femininas:"Feminina", retro:"Retrô" };
 /* disponibilidade conferida no fornecedor em 14/12/2026 e atualizada em
-   16/12/2026, 17/12/2026, 19/12/2026 e 21/12/2026 (21/12: Santa Cruz
+   16/12/2026, 17/12/2026, 19/12/2026, 21/12/2026 e 22/12/2026 (22/12:
+   Vasco Preta e Branca com Faixa voltaram inteiras P–XGG; Kit Infantil
+   Vasco I Preto voltou inteiro 18–28; Roma II 2026/27 esgotada total;
+   Como Branca sem M e G. 21/12: Santa Cruz
    Tricolor Listrada só XGG; Vasco Branca com Faixa só GG; Lazio
    Azul-Marinho sem XGG; Barcelona Preta e Roxa sem P e M; PSG Especial
    Preta sem P. Na tarde de 21/12: Grêmio Celeste e Branca (II Branca)
@@ -2054,10 +2057,10 @@ var AVAILABILITY = {
   "fluminense-tricolor-listrada": { disp:["P"], esg:["M", "G", "GG", "XGG"] },
   "fluminense-branca": { disp:["GG"], esg:["P", "M", "G", "XGG"] },
   "santos-listrada": { disp:[], esg:["P", "M", "G", "GG", "XGG"] },
-  "vasco-branca-faixa": { disp:["GG"], esg:["P", "M", "G", "XGG"] },
+  "vasco-branca-faixa": { disp:["P", "M", "G", "GG", "XGG"], esg:[] },
   "bayern-munique-branca": { disp:["P"], esg:["M", "G", "GG", "XGG"] },
   "portugal-vermelha": { disp:["XGG"], esg:["P", "M", "G", "GG", "3XG"] },
-  "vasco-preta-faixa": { disp:["GG"], esg:["P", "M", "G", "XGG"] },
+  "vasco-preta-faixa": { disp:["P", "M", "G", "GG", "XGG"], esg:[] },
   "atletico-mineiro-branca": { disp:["P", "M", "GG", "XGG"], esg:["G"] },
   "atletico-madrid-listrada-vermelha-branca": { disp:["P", "M", "G", "GG", "XGG"], esg:[] },
   "real-madrid-verde": { disp:["P", "M", "G", "GG", "XGG"], esg:[] },
@@ -2169,7 +2172,7 @@ var AVAILABILITY = {
   "sao-paulo-viagem-2024-25": { disp:["P"], esg:["M", "G", "GG", "XGG"] },
   "feminina-sao-paulo-i-branca-2026-27": { disp:["GG"], esg:["P", "M", "G", "XGG"] },
   "jogador-sao-paulo-iii-preta-2025-26": { disp:["M", "G", "GG"], esg:["P", "XGG"] },
-  "kit-infantil-vasco-i-preto-2026-27": { disp:[], esg:["18 (4-5 ANOS)", "20 (6-7 ANOS)", "22 (7-8 ANOS)", "24 (8-9 ANOS)", "26 (10-11 ANOS)", "28 (12-13 ANOS)"] },
+  "kit-infantil-vasco-i-preto-2026-27": { disp:["18 (4-5 ANOS)", "20 (6-7 ANOS)", "22 (7-8 ANOS)", "24 (8-9 ANOS)", "26 (10-11 ANOS)", "28 (12-13 ANOS)"], esg:[] },
   "vitoria-i-listrada-2026-27": { disp:[], esg:["P", "M", "G", "GG", "XGG"] },
   "arsenal-i-vermelha-2026-27": { disp:["GG"], esg:["P", "M", "G", "XGG"] },
   "arsenal-ii-2026-27": { disp:["P", "GG"], esg:["M", "G", "XGG"] },
@@ -2190,7 +2193,7 @@ var AVAILABILITY = {
   "chelsea-i-azul-2026-27": { disp:["P", "M", "G", "GG", "XGG"], esg:[] },
   "chelsea-i-azul-2025-26": { disp:[], esg:["P", "M", "G", "GG", "XGG", "3XG", "4XG"] },
   "jogador-chelsea-i-2025-26": { disp:[], esg:["P", "M", "G", "GG", "XGG"] },
-  "como-branca-2025-26": { disp:["P", "M", "G", "GG", "XGG"], esg:[] },
+  "como-branca-2025-26": { disp:["P", "GG", "XGG"], esg:["M", "G"] },
   "fiorentina-roxa-2025-26": { disp:["P", "M", "G", "GG", "XGG"], esg:[] },
   "inter-de-milao-i-listrada-2026-27": { disp:["P", "M", "G"], esg:["GG", "XGG"] },
   "inter-de-milao-i-listrada-2025-26": { disp:[], esg:["P", "M", "G", "GG", "XGG", "3XG"] },
@@ -2230,7 +2233,7 @@ var AVAILABILITY = {
   "real-madrid-edicao-especial-branca-2024-25": { disp:["XGG"], esg:["P", "M", "G", "GG"] },
   "jogador-real-madrid-iii-2025-26": { disp:[], esg:["P", "M", "G", "GG", "XGG"] },
   "jogador-real-madrid-ii-2024-25": { disp:[], esg:["P", "M", "G", "GG", "XGG"] },
-  "roma-ii-2026-27": { disp:["M"], esg:["P", "G", "GG", "XGG"] },
+  "roma-ii-2026-27": { disp:[], esg:["P", "M", "G", "GG", "XGG"] },
   "roma-ii-branca-2025-26": { disp:[], esg:["P", "M", "G", "GG", "XGG", "3XG"] },
   "roma-i-2024-25": { disp:[], esg:["P", "M", "G", "GG", "XGG"] },
   "roma-iii-2024-25": { disp:[], esg:["P", "M", "G", "GG", "XGG"] },

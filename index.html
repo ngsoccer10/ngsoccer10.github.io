@@ -1989,7 +1989,10 @@ var TEAM_CATEGORY = {
 };
 var TYPE_LABELS = { torcedor:"Versão torcedor", jogador:"Versão jogador", infantil:"Kit infantil", femininas:"Feminina", retro:"Retrô" };
 /* disponibilidade conferida no fornecedor em 14/12/2026 e atualizada em
-   16/12/2026, 17/12/2026, 19/12/2026, 21/12/2026 e 22/12/2026 (22/12 à
+   16/12/2026, 17/12/2026, 19/12/2026, 21/12/2026, 22/12/2026 e 24/12/2026
+   (24/12: Fiorentina Roxa sem M; Flamengo Vermelha edição especial sem G;
+   Liverpool Treino Vermelha esgotada total; Porto Listrada sem G e GG;
+   Kit Infantil Argentina I Listrado sem o 28. 22/12 à
    noite: Benfica I Vermelha e Newcastle I Listrada novos, P–XGG; voltaram
    P–XGG Santos Listrada, Noruega I Vermelha, Noruega II Preta e Barcelona I
    2026/27; restaurados P–XGG os 4 Borussia Dortmund e os 4 Milan versão
@@ -2045,7 +2048,7 @@ var AVAILABILITY = {
   "flamengo-branca-marrom-lima": { disp:[], esg:["P", "M", "G", "GG", "XGG"] },
   "vasco-branca": { disp:[], esg:["P", "M", "G", "GG", "XGG"] },
   "atletico-madrid-preta-neon": { disp:["P", "M", "G", "GG", "XGG"], esg:[] },
-  "porto-listrada": { disp:["P", "M", "G", "GG", "XGG"], esg:[] },
+  "porto-listrada": { disp:["P", "M", "XGG"], esg:["G", "GG"] },
   "manchester-city-preta-dourada": { disp:["P", "M", "G", "GG", "XGG"], esg:[] },
   "real-betis-verde-branca": { disp:["P", "M", "G", "GG", "XGG"], esg:[] },
   "real-betis-i-listrada-2025-26": { disp:["XGG"], esg:["P", "M", "G", "GG", "3XG", "4XG"] },
@@ -2067,7 +2070,7 @@ var AVAILABILITY = {
   "internacional-vermelha": { disp:["M", "G", "GG", "XGG"], esg:["P"] },
   "chelsea-preta-azul": { disp:["GG", "XGG", "3XG"], esg:["P", "M", "G"] },
   "barcelona-preta-roxa": { disp:["G", "GG", "XGG"], esg:["P", "M"] },
-  "flamengo-vermelha-retro": { disp:["M", "G", "GG", "XGG"], esg:["P"] },
+  "flamengo-vermelha-retro": { disp:["M", "GG", "XGG"], esg:["P", "G"] },
   "corinthians-azul": { disp:["P", "M", "G", "GG", "XGG"], esg:[] },
   "sao-paulo-branca": { disp:["P", "M", "G", "GG", "XGG"], esg:[] },
   "flamengo-preta-retro": { disp:["P", "M"], esg:["G", "GG", "XGG"] },
@@ -2222,7 +2225,7 @@ var AVAILABILITY = {
   "chelsea-i-azul-2025-26": { disp:[], esg:["P", "M", "G", "GG", "XGG", "3XG", "4XG"] },
   "jogador-chelsea-i-2025-26": { disp:[], esg:["P", "M", "G", "GG", "XGG"] },
   "como-branca-2025-26": { disp:["P", "GG", "XGG"], esg:["M", "G"] },
-  "fiorentina-roxa-2025-26": { disp:["P", "M", "G", "GG", "XGG"], esg:[] },
+  "fiorentina-roxa-2025-26": { disp:["P", "G", "GG", "XGG"], esg:["M"] },
   "inter-de-milao-i-listrada-2026-27": { disp:["P", "M", "G"], esg:["GG", "XGG"] },
   "inter-de-milao-i-listrada-2025-26": { disp:[], esg:["P", "M", "G", "GG", "XGG", "3XG"] },
   "inter-de-milao-ii-branca-2025-26": { disp:["P", "M", "G", "GG", "XGG"], esg:[] },
@@ -2231,7 +2234,7 @@ var AVAILABILITY = {
   "lazio-i-azul-2025-26": { disp:[], esg:["P", "M", "G", "GG", "XGG", "3XG", "4XG"] },
   "lazio-polo-azul-2025-26": { disp:["P", "M", "GG", "XGG"], esg:["G"] },
   "liverpool-i-vermelha-2026-27": { disp:["P", "M", "G", "GG", "XGG"], esg:[] },
-  "liverpool-treino-vermelha-2025-26": { disp:["XGG"], esg:["P", "M", "G", "GG"] },
+  "liverpool-treino-vermelha-2025-26": { disp:[], esg:["P", "M", "G", "GG", "XGG"] },
   "jogador-liverpool-i-2024-25": { disp:["P"], esg:["M", "G", "GG", "XGG"] },
   "lyon-preta-2025-26": { disp:["P", "M", "G", "GG", "XGG"], esg:[] },
   "manchester-city-iii-preta-2025-26": { disp:[], esg:["P", "M", "G", "GG", "XGG", "3XG"] },
@@ -2282,7 +2285,7 @@ var AVAILABILITY = {
   "argentina-i-messi-10-copa-2026": { disp:["GG"], esg:["P", "M", "G", "XGG"] },
   "argentina-ii-copa-2026": { disp:["P", "M", "G", "GG", "XGG"], esg:[] },
   "argentina-especial-listrada-2024-25": { disp:[], esg:["P", "M", "G", "GG", "XGG"] },
-  "kit-infantil-argentina-i-listrada-copa-2026": { disp:["20 (6-7 ANOS)", "22 (7-8 ANOS)", "28 (12-13 ANOS)"], esg:["18 (4-5 ANOS)", "24 (8-9 ANOS)", "26 (10-11 ANOS)"] },
+  "kit-infantil-argentina-i-listrada-copa-2026": { disp:["20 (6-7 ANOS)", "22 (7-8 ANOS)"], esg:["18 (4-5 ANOS)", "24 (8-9 ANOS)", "26 (10-11 ANOS)", "28 (12-13 ANOS)"] },
   "brasil-ii-azul-copa-2026": { disp:[], esg:["P", "M", "G", "GG", "XGG", "3XG", "4XG"] },
   "brasil-ii-azul-copa-2022": { disp:[], esg:["P", "M", "G", "GG", "XGG"] },
   "feminina-brasil-i-copa-2026": { disp:[], esg:["P", "M", "G", "GG", "XGG"] },
